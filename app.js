@@ -115,13 +115,15 @@
   // La carta se construye desde las categorías editables; la propuesta va primero.
   const model=window.BelvedereModel,site=window.BELVEDERE_SITE;
   const sections=model.menuSections(site),tabsContainer=document.querySelector('.menu-tabs'),panelsContainer=document.getElementById('menuPanels');
+  const seasonalEvent=window.BelvedereEvent;
+  if(seasonalEvent?.isActive())sections.unshift({id:seasonalEvent.id,label:seasonalEvent.label,event:true});
   tabsContainer.replaceChildren();panelsContainer.replaceChildren();
   const recommendation={de:'Besonders empfohlen',it:'Consigliato',fr:'Notre recommandation',en:'Our recommendation',es:'Te lo recomendamos'};
   sections.forEach((category,position)=>{
     const tab=document.createElement('button');tab.type='button';tab.id='tab-'+category.id;tab.dataset.category=category.id;tab.setAttribute('role','tab');tab.setAttribute('aria-controls','panel-'+category.id);tab.setAttribute('aria-selected',String(position===0));tab.tabIndex=position===0?0:-1;
     const number=document.createElement('span');number.className='tab-number';number.textContent=category.special?'★':String(position+(sections[0].special?0:1)).padStart(2,'0');
     const label=document.createElement('span');label.dataset.menuCategoryLabel=category.id;
-    tab.append(number,label);if(category.special)tab.classList.add('special-menu-tab');tabsContainer.append(tab);
+    tab.append(number,label);if(category.special)tab.classList.add('special-menu-tab');if(category.event){tab.classList.add('event-menu-tab');number.textContent='✦';}tabsContainer.append(tab);
     const panel=document.createElement('div');panel.id='panel-'+category.id;panel.className='menu-panel';panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',tab.id);panel.tabIndex=0;panel.hidden=position!==0;
     if(category.special){const badge=document.createElement('p');badge.className='menu-recommendation';badge.dataset.menuRecommendation='';panel.append(badge);}
     const heading=document.createElement('h3');heading.dataset.menuCategoryLabel=category.id;panel.append(heading);
@@ -130,18 +132,22 @@
       const details=document.createElement('p');details.className='special-menu-meta';details.dataset.specialMenuMeta='';panel.append(details);
     }
     const noteKey={paste:'pastaNote',pizze:'pizzaNote',carne:'sidesNote'}[category.id];if(noteKey){const note=document.createElement('p');note.className='menu-dietary-note';note.dataset.i18n=noteKey;panel.append(note);}
-    const entries=category.special?site.special.menu:site.menu.filter(d=>d.category===category.id);
+    if(category.event){const details=document.createElement('p');details.className='event-menu-date';details.dataset.i18n='eventDate';panel.append(details);}
+    const entries=category.event?seasonalEvent.menu:category.special?site.special.menu:site.menu.filter(d=>d.category===category.id);
     entries.forEach((dish,index)=>{
+      if(category.event&&[0,2,8].includes(index)){const group=document.createElement('h4');group.className='event-course';group.dataset.i18n={0:'eventStarters',2:'eventMains',8:'eventDesserts'}[index];panel.append(group);}
       const row=document.createElement('article');row.className='dish';
       const info=document.createElement('div');info.className='dish-info';const name=document.createElement('h4');name.textContent=dish.name;
-      const description=document.createElement('p');if(category.special)description.dataset.specialDishDescription=index;else description.dataset.dishDescription=site.menu.findIndex(d=>d.id===dish.id);
+      const description=document.createElement('p');if(category.event)description.dataset.eventDishDescription=index;else if(category.special)description.dataset.specialDishDescription=index;else description.dataset.dishDescription=site.menu.findIndex(d=>d.id===dish.id);
       const price=document.createElement('div');price.className='dish-price';price.textContent=dish.price?dish.price+' CHF':'';
       info.append(name,description);row.append(info,price);panel.append(row);
     });
     if(category.special){const link=document.createElement('a');link.className='button menu-special-reserve';link.href='#reserve';link.dataset.i18n='reserveTable';link.addEventListener('click',()=>{const notes=document.getElementById('resNotes');if(notes&&!notes.value.trim())notes.value=model.local(site.special.title,language);});panel.append(link);}
+    if(category.event){const links=document.createElement('div');links.className='event-menu-actions';links.innerHTML='<a class="button" href="#reserve" data-event-reserve data-i18n="eventReserve"></a><a class="text-link" href="assets/halloween-menu-poster.jpg" target="_blank" rel="noopener" data-i18n="eventMenuPoster"></a>';const poster=links.querySelector('[target]');if(window.BELVEDERE_INLINE_ASSETS?.['assets/halloween-menu-poster.jpg'])poster.href=window.BELVEDERE_INLINE_ASSETS['assets/halloween-menu-poster.jpg'];panel.append(links);}
     panelsContainer.append(panel);
   });
   function updateMenuLabels(){
+    document.querySelectorAll('[data-event-dish-description]').forEach(el=>{el.textContent=model.local(seasonalEvent.menu[Number(el.dataset.eventDishDescription)].description,language);});
     document.querySelectorAll('[data-menu-category-label]').forEach(el=>{const category=sections.find(c=>c.id===el.dataset.menuCategoryLabel);el.textContent=model.local(category.label,language);});
     document.querySelectorAll('[data-menu-recommendation]').forEach(el=>{el.textContent=recommendation[language];});
     document.querySelectorAll('[data-special-dish-description]').forEach(el=>{el.textContent=model.local(site.special.menu[Number(el.dataset.specialDishDescription)].description,language);});
@@ -150,6 +156,7 @@
   }
   const menuTabs = [...document.querySelectorAll('[data-category]')].filter(tab => !tab.hidden);
   const panels = [...document.querySelectorAll('.menu-panel')];
+  window.addEventListener('belvedere-event-expired',()=>{const tab=document.getElementById('tab-'+seasonalEvent.id),panel=document.getElementById('panel-'+seasonalEvent.id);const selected=tab?.getAttribute('aria-selected')==='true';for(const list of [menuTabs,panels]){const i=list.indexOf(list===menuTabs?tab:panel);if(i>=0)list.splice(i,1);}const i=sections.findIndex(c=>c.event);if(i>=0)sections.splice(i,1);tab?.remove();panel?.remove();if(selected&&sections.length)selectCategory(sections[0].id);});
   function selectCategory(category, focus = false) {
     menuTabs.forEach(tab => {
       const selected = tab.dataset.category === category;
@@ -163,9 +170,10 @@
       panel.classList.toggle('is-selected', selected);
     });
   }
-  menuTabs.forEach((tab, index) => {
+  menuTabs.forEach((tab) => {
     tab.addEventListener('click', () => selectCategory(tab.dataset.category));
     tab.addEventListener('keydown', event => {
+      const index=menuTabs.indexOf(tab);
       let target = index;
       if (['ArrowDown','ArrowRight'].includes(event.key)) target = (index + 1) % menuTabs.length;
       else if (['ArrowUp','ArrowLeft'].includes(event.key)) target = (index - 1 + menuTabs.length) % menuTabs.length;
@@ -300,6 +308,7 @@
   dateInput.min = zurichNow().date;
   dateInput.addEventListener('focus', () => { dateInput.min = zurichNow().date; });
 
+  function timeInputEventError(){const input=document.getElementById('resTime');input.min='19:00';input.reportValidity();input.focus();}
   let submitting = false;
 
   form.addEventListener('submit', async event => {
@@ -334,6 +343,8 @@
     const now = zurichNow();
     const [hours, minutes] = payload.time.split(':').map(Number);
     const requestedMinutes = hours * 60 + minutes;
+    if(seasonalEvent?.isActive()&&payload.date===seasonalEvent.date&&payload.notes.includes('Halloween')&&requestedMinutes<19*60){timeInputEventError();return;}
+
 
     if (payload.date < now.date || (payload.date === now.date && requestedMinutes <= now.minutes)) {
       showStatus('error','pastError');
