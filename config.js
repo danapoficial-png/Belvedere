@@ -20,4 +20,5 @@ window.BELVEDERE_CONFIG = {
 };
 
 // Ambientación: 'halloween' o 'normal'.
-window.BELVEDERE_CONFIG.season = 'halloween';
+window.BELVEDERE_CONFIG.season = 'normal';
+

@@ -114,7 +114,7 @@
 
   // La carta se construye desde las categorías editables; la propuesta va primero.
   const model=window.BelvedereModel,site=window.BELVEDERE_SITE;
-  const sections=model.menuSections(site),tabsContainer=document.querySelector('.menu-tabs'),panelsContainer=document.getElementById('menuPanels');
+  const sections=model.menuSections(site).filter(c=>!window.BelvedereFestive||window.BelvedereFestive.active(c.id)),tabsContainer=document.querySelector('.menu-tabs'),panelsContainer=document.getElementById('menuPanels');
   const seasonalEvent=window.BelvedereEvent;
   if(seasonalEvent?.isActive())sections.unshift({id:seasonalEvent.id,label:seasonalEvent.label,event:true});
   tabsContainer.replaceChildren();panelsContainer.replaceChildren();
@@ -142,8 +142,13 @@
       const price=document.createElement('div');price.className='dish-price';price.textContent=dish.price?dish.price+' CHF':'';
       info.append(name,description);row.append(info,price);panel.append(row);
     });
-    if(category.special){const link=document.createElement('a');link.className='button menu-special-reserve';link.href='#reserve';link.dataset.i18n='reserveTable';link.addEventListener('click',()=>{const notes=document.getElementById('resNotes');if(notes&&!notes.value.trim())notes.value=model.local(site.special.title,language);});panel.append(link);}
+    if(category.special){const link=document.createElement('a');link.className='button menu-special-reserve';link.href='#reserve';link.dataset.i18n='reserveTable';link.addEventListener('click',()=>{window.BelvedereFestive?.reserve('special');const notes=document.getElementById('resNotes');if(notes&&!notes.value.trim())notes.value=model.local(site.special.title,language);});panel.append(link);}
     if(category.event){const links=document.createElement('div');links.className='event-menu-actions';links.innerHTML='<a class="button" href="#reserve" data-event-reserve data-i18n="eventReserve"></a><a class="text-link" href="assets/halloween-menu-poster.jpg" target="_blank" rel="noopener" data-i18n="eventMenuPoster"></a>';const poster=links.querySelector('[target]');if(window.BELVEDERE_INLINE_ASSETS?.['assets/halloween-menu-poster.jpg'])poster.href=window.BELVEDERE_INLINE_ASSETS['assets/halloween-menu-poster.jpg'];panel.append(links);}
+    if(category.id==='silvester'||category.special){
+      const pdf=category.id==='silvester'?'assets/menus/silvester-2026.pdf':'assets/menus/natale-2026.pdf';
+      const a=document.createElement('a');a.className='text-link festive-pdf';a.href=window.BELVEDERE_INLINE_ASSETS?.[pdf]||pdf;a.target='_blank';a.rel='noopener';a.textContent='PDF ↗';a.setAttribute('aria-label',category.id==='silvester'?'Menù di San Silvestro · PDF':'Menù di Natale · PDF');panel.append(a);
+      if(category.id==='silvester'){panel.classList.add('festive-menu');const reserve=document.createElement('a');reserve.className='button menu-special-reserve';reserve.href='#reserve';reserve.dataset.i18n='reserveTable';reserve.addEventListener('click',()=>{const date=document.getElementById('resDate'),notes=document.getElementById('resNotes');date.value='2026-12-31';date.dispatchEvent(new Event('change',{bubbles:true}));if(!notes.value.includes('Silvestro'))notes.value=('Menù di San Silvestro · 31.12.2026\n'+notes.value).trim();});panel.append(reserve);}
+    }
     panelsContainer.append(panel);
   });
   function updateMenuLabels(){
@@ -157,6 +162,7 @@
   const menuTabs = [...document.querySelectorAll('[data-category]')].filter(tab => !tab.hidden);
   const panels = [...document.querySelectorAll('.menu-panel')];
   window.addEventListener('belvedere-event-expired',()=>{const tab=document.getElementById('tab-'+seasonalEvent.id),panel=document.getElementById('panel-'+seasonalEvent.id);const selected=tab?.getAttribute('aria-selected')==='true';for(const list of [menuTabs,panels]){const i=list.indexOf(list===menuTabs?tab:panel);if(i>=0)list.splice(i,1);}const i=sections.findIndex(c=>c.event);if(i>=0)sections.splice(i,1);tab?.remove();panel?.remove();if(selected&&sections.length)selectCategory(sections[0].id);});
+  window.addEventListener('belvedere-festive-expired',()=>{let changed=false;for(let i=sections.length-1;i>=0;i--){const id=sections[i].id;if(!window.BelvedereFestive.active(id)){const tab=document.getElementById('tab-'+id),panel=document.getElementById('panel-'+id);changed ||= tab?.getAttribute('aria-selected')==='true';for(const list of [menuTabs,panels]){const n=list.indexOf(list===menuTabs?tab:panel);if(n>=0)list.splice(n,1);}tab?.remove();panel?.remove();sections.splice(i,1);}}if(changed&&sections.length)selectCategory(sections[0].id);});
   function selectCategory(category, focus = false) {
     menuTabs.forEach(tab => {
       const selected = tab.dataset.category === category;
@@ -445,3 +451,4 @@
   updateMotion();
   updateScroll();
 })();
+

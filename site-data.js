@@ -1,7 +1,7 @@
 /* Contenido editable de Belvedere. */
 window.BELVEDERE_SITE = {
   "schemaVersion": 2,
-  "revision": "edit-mv6zxcm0qlqasw",
+  "revision": "belvedere-festmenues-2026-11-22",
   "defaultLanguage": "de",
   "media": {
     "hero": "assets/hero.webp",
@@ -72,7 +72,7 @@ window.BELVEDERE_SITE = {
     ]
   },
   "notice": {
-    "visible": true,
+    "visible": false,
     "text": {
       "de": "🎃 Unser Restaurant ist zurzeit passend zu Halloween dekoriert. Wir freuen uns auf Ihren Besuch!",
       "it": "🎃 Il nostro ristorante è attualmente decorato per Halloween. Vi aspettiamo!",
@@ -82,6 +82,26 @@ window.BELVEDERE_SITE = {
     }
   },
   "categories": [
+    {
+      "id": "silvester",
+      "label": {
+        "de": "Silvestermenü · 31.12.",
+        "it": "Menù di San Silvestro · 31.12.",
+        "fr": "Saint-Sylvestre · 31.12.",
+        "en": "New Year’s Eve · 31 Dec",
+        "es": "Nochevieja · 31 dic."
+      }
+    },
+    {
+      "id": "herbstkarte",
+      "label": {
+        "de": "Herbstkarte · Carta d’autunno",
+        "it": "Carta d’autunno",
+        "fr": "Carte d’automne",
+        "en": "Autumn menu",
+        "es": "Carta de otoño"
+      }
+    },
     {
       "id": "antipasti",
       "label": {
@@ -234,6 +254,19 @@ window.BELVEDERE_SITE = {
     }
   ],
   "menu": [
+    {
+      "id": "silvester-menu-2026",
+      "category": "silvester",
+      "name": "Menù di San Silvestro",
+      "price": "98.00",
+      "description": {
+        "de": "31. Dezember 2026 · Menüpreis CHF 98.00\n\n1. Apéro\n\n2. Jakobsmuscheln mit Safran\n\n3. Paccheri mit Crevettencreme\n\n4. Birnensorbet mit Williams\n\n5. Kalbssteak mit Kräuterbutter, Rosmarinkartoffeln und Gemüse\n\n6. Silvesterdessert",
+        "it": "31 dicembre 2026 · Prezzo del menù CHF 98.00\n\n1. Aperitivo\n\n2. Capesante allo zafferano\n\n3. Paccheri alla crema di gamberi\n\n4. Sorbetto di pere con Williams\n\n5. Bistecca di vitello con burro alle erbe, patate al rosmarino e verdure\n\n6. Dolce di Capodanno",
+        "fr": "31 décembre 2026 · Prix du menu CHF 98.00\n\n1. Apéritif\n\n2. Noix de Saint-Jacques au safran\n\n3. Paccheri à la crème de crevettes\n\n4. Sorbet à la poire au Williams\n\n5. Steak de veau au beurre aux herbes, pommes de terre au romarin et légumes\n\n6. Dessert de la Saint-Sylvestre",
+        "en": "31 December 2026 · Menu price CHF 98.00\n\n1. Aperitif\n\n2. Scallops with saffron\n\n3. Paccheri with prawn cream\n\n4. Pear sorbet with Williams pear brandy\n\n5. Veal steak with herb butter, rosemary potatoes and vegetables\n\n6. New Year’s Eve dessert",
+        "es": "31 de diciembre de 2026 · Precio del menú CHF 98.00\n\n1. Aperitivo\n\n2. Vieiras con azafrán\n\n3. Paccheri con crema de gambas\n\n4. Sorbete de pera con Williams\n\n5. Bistec de ternera con mantequilla de hierbas, patatas al romero y verduras\n\n6. Postre de Nochevieja"
+      }
+    },
     {
       "id": "antipasti-001",
       "category": "antipasti",
@@ -531,6 +564,32 @@ window.BELVEDERE_SITE = {
         "fr": "Pâtes maison aux crevettes, tomates cerises et roquette",
         "en": "Homemade pasta with prawns, cherry tomatoes and rocket",
         "es": "Pasta casera con gambas, tomates cherry y rúcula"
+      }
+    },
+    {
+      "id": "paste-tortelli-zucca",
+      "name": "Tortelli di zucca con burro e salvia",
+      "description": {
+        "de": "Kürbistortelli mit Butter und Salbei",
+        "it": "Tortelli di zucca con burro e salvia",
+        "fr": "Tortelli à la courge, au beurre et à la sauge",
+        "en": "Pumpkin tortelli with butter and sage",
+        "es": "Tortelli de calabaza con mantequilla y salvia"
+      },
+      "price": "25.50",
+      "category": "paste"
+    },
+    {
+      "id": "paste-girasoli-noci",
+      "category": "paste",
+      "name": "Girasoli alle noci e mascarpone con salsa al gorgonzola e noci",
+      "price": "25.50",
+      "description": {
+        "de": "Girasoli mit Baumnuss-Mascarpone-Füllung an Gorgonzolasauce mit Baumnüssen",
+        "it": "Girasoli ripieni di noci e mascarpone, con salsa al gorgonzola e noci",
+        "fr": "Girasoli farcis aux noix et au mascarpone, sauce au gorgonzola et noix",
+        "en": "Girasoli filled with walnuts and mascarpone, with gorgonzola sauce and walnuts",
+        "es": "Girasoli rellenos de nueces y mascarpone, con salsa de gorgonzola y nueces"
       }
     },
     {
@@ -2443,158 +2502,210 @@ window.BELVEDERE_SITE = {
         "en": "Switzerland – Valais · Adrian & Diego Mathier · Grape variety: Pinot Noir",
         "es": "Suiza – Valais · Adrian & Diego Mathier · Variedad de uva: Pinot Noir"
       }
+    },
+    {
+      "id": "herbst-special-001",
+      "category": "herbstkarte",
+      "name": "Insalata di valerianella con Grana e noci",
+      "price": "14.50",
+      "description": {
+        "de": "Nüsslisalat mit Grana und Baumnüssen",
+        "it": "Valeriana con Grana e noci",
+        "fr": "Mâche au Grana et aux noix",
+        "en": "Lamb’s lettuce with Grana cheese and walnuts",
+        "es": "Canónigos con queso Grana y nueces"
+      }
+    },
+    {
+      "id": "herbst-special-002",
+      "category": "herbstkarte",
+      "name": "Crema di zucca con crostini di pane",
+      "price": "10.50",
+      "description": {
+        "de": "Kürbiscremesuppe mit Brotcroutons",
+        "it": "Crema di zucca con crostini di pane",
+        "fr": "Velouté de courge aux croûtons",
+        "en": "Cream of pumpkin soup with bread croutons",
+        "es": "Crema de calabaza con picatostes"
+      }
+    },
+    {
+      "id": "herbst-special-003",
+      "category": "herbstkarte",
+      "name": "Tortelli di zucca con pomodorini e coriandolo",
+      "price": "25.50",
+      "description": {
+        "de": "Kürbistortelli mit Cherrytomaten und Koriander",
+        "it": "Tortelli di zucca con pomodorini e coriandolo",
+        "fr": "Tortelli à la courge, tomates cerises et coriandre",
+        "en": "Pumpkin tortelli with cherry tomatoes and coriander",
+        "es": "Tortelli de calabaza con tomates cherry y cilantro"
+      }
+    },
+    {
+      "id": "herbst-special-004",
+      "category": "herbstkarte",
+      "name": "Girasoli alle noci e mascarpone con salsa al gorgonzola e noci",
+      "price": "25.50",
+      "description": {
+        "de": "Girasoli mit Baumnuss-Mascarpone-Füllung an Gorgonzolasauce mit Baumnüssen",
+        "it": "Girasoli ripieni di noci e mascarpone, con salsa al gorgonzola e noci",
+        "fr": "Girasoli farcis aux noix et au mascarpone, sauce au gorgonzola et noix",
+        "en": "Girasoli filled with walnuts and mascarpone, with gorgonzola sauce and walnuts",
+        "es": "Girasoli rellenos de nueces y mascarpone, con salsa de gorgonzola y nueces"
+      }
+    },
+    {
+      "id": "herbst-special-005",
+      "category": "herbstkarte",
+      "name": "Fagottini al tartufo con salsa al tartufo",
+      "price": "29.50",
+      "description": {
+        "de": "Trüffelfagottini an Trüffelsauce",
+        "it": "Fagottini al tartufo con salsa al tartufo",
+        "fr": "Fagottini à la truffe, sauce à la truffe",
+        "en": "Truffle fagottini with truffle sauce",
+        "es": "Fagottini de trufa con salsa de trufa"
+      }
+    },
+    {
+      "id": "herbst-special-006",
+      "category": "herbstkarte",
+      "name": "Controfiletto di cinghiale con salsa ai porcini",
+      "price": "36.50",
+      "description": {
+        "de": "Wildschwein-Entrecôte an Steinpilzsauce, dazu Spätzli und Rosenkohl",
+        "it": "Controfiletto di cinghiale con salsa ai porcini, spätzli e cavolini di Bruxelles",
+        "fr": "Entrecôte de sanglier à la sauce aux cèpes, spätzli et choux de Bruxelles",
+        "en": "Wild boar sirloin with porcini sauce, spätzli and Brussels sprouts",
+        "es": "Entrecot de jabalí con salsa de boletus, spätzli y coles de Bruselas"
+      }
+    },
+    {
+      "id": "herbst-special-007",
+      "category": "herbstkarte",
+      "name": "Scaloppine di capriolo con salsa ai finferli",
+      "price": "39.50",
+      "description": {
+        "de": "Rehschnitzel an Eierschwämmlisauce, dazu Spätzli und Rosenkohl",
+        "it": "Scaloppine di capriolo con salsa ai finferli, spätzli e cavolini di Bruxelles",
+        "fr": "Escalopes de chevreuil à la sauce aux chanterelles, spätzli et choux de Bruxelles",
+        "en": "Roe deer escalopes with chanterelle sauce, spätzli and Brussels sprouts",
+        "es": "Escalopes de corzo con salsa de rebozuelos, spätzli y coles de Bruselas"
+      }
+    },
+    {
+      "id": "herbst-special-008",
+      "category": "herbstkarte",
+      "name": "Pizza Autunno",
+      "price": "25.50",
+      "description": {
+        "de": "Herbstpizza: Artischockencreme, Mortadella, Baumnüsse und Mozzarella",
+        "it": "Pizza d’autunno: crema di carciofi, mortadella, noci e mozzarella",
+        "fr": "Pizza d’automne : crème d’artichauts, mortadelle, noix et mozzarella",
+        "en": "Autumn pizza: artichoke cream, mortadella, walnuts and mozzarella",
+        "es": "Pizza de otoño: crema de alcachofas, mortadela, nueces y mozzarella"
+      }
+    },
+    {
+      "id": "herbst-special-009",
+      "category": "herbstkarte",
+      "name": "Vermicelles con panna",
+      "price": "11.00",
+      "description": {
+        "de": "Vermicelles mit Rahm",
+        "it": "Vermicelles di castagne con panna",
+        "fr": "Vermicelles de marrons à la crème",
+        "en": "Chestnut vermicelles with cream",
+        "es": "Vermicelles de castaña con nata"
+      }
+    },
+    {
+      "id": "herbst-special-010",
+      "category": "herbstkarte",
+      "name": "Vermicelles con gelato alla vaniglia e panna",
+      "price": "14.50",
+      "description": {
+        "de": "Vermicelles mit Vanilleeis und Rahm",
+        "it": "Vermicelles di castagne con gelato alla vaniglia e panna",
+        "fr": "Vermicelles de marrons avec glace à la vanille et crème",
+        "en": "Chestnut vermicelles with vanilla ice cream and cream",
+        "es": "Vermicelles de castaña con helado de vainilla y nata"
+      }
     }
   ],
   "special": {
     "visible": true,
     "title": {
-      "de": "Herbstkarte · Carta d’autunno",
-      "it": "Carta d’autunno",
-      "fr": "Carte d’automne",
-      "en": "Autumn menu",
-      "es": "Carta de otoño"
+      "de": "Weihnachtsmenü · Menù di Natale",
+      "it": "Menù di Natale",
+      "fr": "Menu de Noël",
+      "en": "Christmas menu",
+      "es": "Menú de Navidad"
     },
     "description": {
-      "de": "Unsere Empfehlung für den Herbst: Kürbis, Pilze, Wild und Kastanien.",
-      "it": "La nostra proposta d’autunno: zucca, funghi, selvaggina e castagne.",
-      "fr": "Notre sélection d’automne : courge, champignons, gibier et châtaignes.",
-      "en": "Our autumn selection: pumpkin, mushrooms, game and chestnuts.",
-      "es": "Nuestra propuesta de otoño: calabaza, setas, caza y castañas."
+      "de": "Unser Weihnachtsmenü in vier Gängen. Menüpreis: CHF 65.00.",
+      "it": "Il nostro menù di Natale in quattro portate. Prezzo del menù: CHF 65.00.",
+      "fr": "Notre menu de Noël en quatre services. Prix du menu : CHF 65.00.",
+      "en": "Our four-course Christmas menu. Menu price: CHF 65.00.",
+      "es": "Nuestro menú de Navidad de cuatro platos. Precio del menú: CHF 65.00."
     },
     "date": "",
-    "price": "",
+    "price": "65.00 CHF",
     "image": "",
     "button": "menu",
     "menu": [
       {
-        "id": "special-001",
-        "category": "special",
-        "name": "Insalata di valerianella con Grana e noci",
-        "price": "14.50",
+        "id": "natale-antipasto",
+        "name": "Antipasto",
         "description": {
-          "de": "Nüsslisalat mit Grana und Baumnüssen",
-          "it": "Valeriana con Grana e noci",
-          "fr": "Mâche au Grana et aux noix",
-          "en": "Lamb’s lettuce with Grana cheese and walnuts",
-          "es": "Canónigos con queso Grana y nueces"
-        }
+          "de": "Vorspeise",
+          "it": "Antipasto",
+          "fr": "Entrée",
+          "en": "Starter",
+          "es": "Entrante"
+        },
+        "price": "",
+        "category": "special"
       },
       {
-        "id": "special-002",
-        "category": "special",
-        "name": "Crema di zucca con crostini di pane",
-        "price": "10.50",
+        "id": "natale-paccheri",
+        "name": "Paccheri con crema di noci e speck",
         "description": {
-          "de": "Kürbiscremesuppe mit Brotcroutons",
-          "it": "Crema di zucca con crostini di pane",
-          "fr": "Velouté de courge aux croûtons",
-          "en": "Cream of pumpkin soup with bread croutons",
-          "es": "Crema de calabaza con picatostes"
-        }
+          "de": "Paccheri mit Walnusscreme und Speck",
+          "it": "Paccheri con crema di noci e speck",
+          "fr": "Paccheri à la crème de noix et au speck",
+          "en": "Paccheri with walnut cream and speck",
+          "es": "Paccheri con crema de nueces y speck"
+        },
+        "price": "",
+        "category": "special"
       },
       {
-        "id": "special-003",
-        "category": "special",
-        "name": "Tortelli di zucca con pomodorini e coriandolo",
-        "price": "25.50",
+        "id": "natale-arrosto",
+        "name": "Arrosto di vitello con patate al forno e verdure",
         "description": {
-          "de": "Kürbistortelli mit Cherrytomaten und Koriander",
-          "it": "Tortelli di zucca con pomodorini e coriandolo",
-          "fr": "Tortelli à la courge, tomates cerises et coriandre",
-          "en": "Pumpkin tortelli with cherry tomatoes and coriander",
-          "es": "Tortelli de calabaza con tomates cherry y cilantro"
-        }
+          "de": "Kalbsbraten mit Ofenkartoffeln und Gemüse",
+          "it": "Arrosto di vitello con patate al forno e verdure",
+          "fr": "Rôti de veau, pommes de terre au four et légumes",
+          "en": "Roast veal with oven-roasted potatoes and vegetables",
+          "es": "Asado de ternera con patatas al horno y verduras"
+        },
+        "price": "",
+        "category": "special"
       },
       {
-        "id": "special-004",
-        "category": "special",
-        "name": "Girasoli alle noci e mascarpone con salsa al gorgonzola e noci",
-        "price": "25.50",
+        "id": "natale-panna-cotta",
+        "name": "Panna cotta con frutti di bosco",
         "description": {
-          "de": "Girasoli mit Baumnuss-Mascarpone-Füllung an Gorgonzolasauce mit Baumnüssen",
-          "it": "Girasoli ripieni di noci e mascarpone, con salsa al gorgonzola e noci",
-          "fr": "Girasoli farcis aux noix et au mascarpone, sauce au gorgonzola et noix",
-          "en": "Girasoli filled with walnuts and mascarpone, with gorgonzola sauce and walnuts",
-          "es": "Girasoli rellenos de nueces y mascarpone, con salsa de gorgonzola y nueces"
-        }
-      },
-      {
-        "id": "special-005",
-        "category": "special",
-        "name": "Fagottini al tartufo con salsa al tartufo",
-        "price": "29.50",
-        "description": {
-          "de": "Trüffelfagottini an Trüffelsauce",
-          "it": "Fagottini al tartufo con salsa al tartufo",
-          "fr": "Fagottini à la truffe, sauce à la truffe",
-          "en": "Truffle fagottini with truffle sauce",
-          "es": "Fagottini de trufa con salsa de trufa"
-        }
-      },
-      {
-        "id": "special-006",
-        "category": "special",
-        "name": "Controfiletto di cinghiale con salsa ai porcini",
-        "price": "36.50",
-        "description": {
-          "de": "Wildschwein-Entrecôte an Steinpilzsauce, dazu Spätzli und Rosenkohl",
-          "it": "Controfiletto di cinghiale con salsa ai porcini, spätzli e cavolini di Bruxelles",
-          "fr": "Entrecôte de sanglier à la sauce aux cèpes, spätzli et choux de Bruxelles",
-          "en": "Wild boar sirloin with porcini sauce, spätzli and Brussels sprouts",
-          "es": "Entrecot de jabalí con salsa de boletus, spätzli y coles de Bruselas"
-        }
-      },
-      {
-        "id": "special-007",
-        "category": "special",
-        "name": "Scaloppine di capriolo con salsa ai finferli",
-        "price": "39.50",
-        "description": {
-          "de": "Rehschnitzel an Eierschwämmlisauce, dazu Spätzli und Rosenkohl",
-          "it": "Scaloppine di capriolo con salsa ai finferli, spätzli e cavolini di Bruxelles",
-          "fr": "Escalopes de chevreuil à la sauce aux chanterelles, spätzli et choux de Bruxelles",
-          "en": "Roe deer escalopes with chanterelle sauce, spätzli and Brussels sprouts",
-          "es": "Escalopes de corzo con salsa de rebozuelos, spätzli y coles de Bruselas"
-        }
-      },
-      {
-        "id": "special-008",
-        "category": "special",
-        "name": "Pizza Autunno",
-        "price": "25.50",
-        "description": {
-          "de": "Herbstpizza: Artischockencreme, Mortadella, Baumnüsse und Mozzarella",
-          "it": "Pizza d’autunno: crema di carciofi, mortadella, noci e mozzarella",
-          "fr": "Pizza d’automne : crème d’artichauts, mortadelle, noix et mozzarella",
-          "en": "Autumn pizza: artichoke cream, mortadella, walnuts and mozzarella",
-          "es": "Pizza de otoño: crema de alcachofas, mortadela, nueces y mozzarella"
-        }
-      },
-      {
-        "id": "special-009",
-        "category": "special",
-        "name": "Vermicelles con panna",
-        "price": "11.00",
-        "description": {
-          "de": "Vermicelles mit Rahm",
-          "it": "Vermicelles di castagne con panna",
-          "fr": "Vermicelles de marrons à la crème",
-          "en": "Chestnut vermicelles with cream",
-          "es": "Vermicelles de castaña con nata"
-        }
-      },
-      {
-        "id": "special-010",
-        "category": "special",
-        "name": "Vermicelles con gelato alla vaniglia e panna",
-        "price": "14.50",
-        "description": {
-          "de": "Vermicelles mit Vanilleeis und Rahm",
-          "it": "Vermicelles di castagne con gelato alla vaniglia e panna",
-          "fr": "Vermicelles de marrons avec glace à la vanille et crème",
-          "en": "Chestnut vermicelles with vanilla ice cream and cream",
-          "es": "Vermicelles de castaña con helado de vainilla y nata"
-        }
+          "de": "Panna cotta mit Waldbeeren",
+          "it": "Panna cotta con frutti di bosco",
+          "fr": "Panna cotta aux fruits des bois",
+          "en": "Panna cotta with forest berries",
+          "es": "Panna cotta con frutos del bosque"
+        },
+        "price": "",
+        "category": "special"
       }
     ]
   },
