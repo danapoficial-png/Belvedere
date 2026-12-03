@@ -19,12 +19,8 @@
   const stars=svg('<path d="m45 10 7 25 24 7-24 7-7 25-7-25-24-7 24-7ZM108 80l5 18 18 5-18 5-5 18-5-18-18-5 18-5Z" fill="#c6a561"/>');
   const lights=document.createElement('span');lights.className='winter-lights';lights.setAttribute('aria-hidden','true');document.getElementById('header').append(lights);
   const details=[];
-  ['about','menu','gallery','reserve','contact','festive'].forEach((id,i)=>{
-    const host=document.getElementById(id);if(!host)return;
-    [['top',branch],['left',i%2?baubles:pine],['right',i%2?snowman:baubles],['bottom',i%2?angel:branch],['stars',stars]].forEach(([position,art])=>{
-      const el=document.createElement('span');el.className='winter-detail winter-detail-'+position;el.setAttribute('aria-hidden','true');el.innerHTML=art;host.append(el);details.push(el);
-    });
-  });
+  const motifs={about:[['top',branch],['right',baubles]],menu:[['left',pine],['bottom',stars]],gallery:[['top',baubles],['right',snowman]],reserve:[['left',stars],['bottom',pine]],contact:[['top',branch],['right',baubles]],festive:[['top',branch],['bottom',stars]]};
+  Object.entries(motifs).forEach(([id,items])=>{const host=document.getElementById(id);if(!host)return;items.forEach(([position,art])=>{const el=document.createElement('span');el.className='winter-detail winter-detail-'+position;el.setAttribute('aria-hidden','true');el.innerHTML=art;host.append(el);details.push(el);});});
   const update=()=>{const active=date()<=lastDay;document.documentElement.classList.toggle('winter-season',active);landscapes.forEach(el=>el.hidden=!active);details.forEach(el=>el.hidden=!active);const snow=document.querySelector('.festive-snow');if(snow)snow.hidden=!active;};
   update();setInterval(update,30000);
   const prior=window.BelvedereRenderExtras;window.BelvedereRenderExtras=lang=>{prior(lang);details.forEach(el=>{if(!el.isConnected)document.getElementById('festive').append(el);});update();};

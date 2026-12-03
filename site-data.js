@@ -1,7 +1,6 @@
-/* Contenido editable de Belvedere. */
 window.BELVEDERE_SITE = {
   "schemaVersion": 2,
-  "revision": "belvedere-festmenues-2026-11-22",
+  "revision": "belvedere-silvester-2026-12-03",
   "defaultLanguage": "de",
   "media": {
     "hero": "assets/hero.webp",
@@ -82,16 +81,6 @@ window.BELVEDERE_SITE = {
     }
   },
   "categories": [
-    {
-      "id": "silvester",
-      "label": {
-        "de": "Silvestermenü · 31.12.",
-        "it": "Menù di San Silvestro · 31.12.",
-        "fr": "Saint-Sylvestre · 31.12.",
-        "en": "New Year’s Eve · 31 Dec",
-        "es": "Nochevieja · 31 dic."
-      }
-    },
     {
       "id": "herbstkarte",
       "label": {
@@ -254,19 +243,6 @@ window.BELVEDERE_SITE = {
     }
   ],
   "menu": [
-    {
-      "id": "silvester-menu-2026",
-      "category": "silvester",
-      "name": "Menù di San Silvestro",
-      "price": "98.00",
-      "description": {
-        "de": "31. Dezember 2026 · Menüpreis CHF 98.00\n\n1. Apéro\n\n2. Jakobsmuscheln mit Safran\n\n3. Paccheri mit Crevettencreme\n\n4. Birnensorbet mit Williams\n\n5. Kalbssteak mit Kräuterbutter, Rosmarinkartoffeln und Gemüse\n\n6. Silvesterdessert",
-        "it": "31 dicembre 2026 · Prezzo del menù CHF 98.00\n\n1. Aperitivo\n\n2. Capesante allo zafferano\n\n3. Paccheri alla crema di gamberi\n\n4. Sorbetto di pere con Williams\n\n5. Bistecca di vitello con burro alle erbe, patate al rosmarino e verdure\n\n6. Dolce di Capodanno",
-        "fr": "31 décembre 2026 · Prix du menu CHF 98.00\n\n1. Apéritif\n\n2. Noix de Saint-Jacques au safran\n\n3. Paccheri à la crème de crevettes\n\n4. Sorbet à la poire au Williams\n\n5. Steak de veau au beurre aux herbes, pommes de terre au romarin et légumes\n\n6. Dessert de la Saint-Sylvestre",
-        "en": "31 December 2026 · Menu price CHF 98.00\n\n1. Aperitif\n\n2. Scallops with saffron\n\n3. Paccheri with prawn cream\n\n4. Pear sorbet with Williams pear brandy\n\n5. Veal steak with herb butter, rosemary potatoes and vegetables\n\n6. New Year’s Eve dessert",
-        "es": "31 de diciembre de 2026 · Precio del menú CHF 98.00\n\n1. Aperitivo\n\n2. Vieiras con azafrán\n\n3. Paccheri con crema de gambas\n\n4. Sorbete de pera con Williams\n\n5. Bistec de ternera con mantequilla de hierbas, patatas al romero y verduras\n\n6. Postre de Nochevieja"
-      }
-    },
     {
       "id": "antipasti-001",
       "category": "antipasti",
@@ -2637,75 +2613,101 @@ window.BELVEDERE_SITE = {
   "special": {
     "visible": true,
     "title": {
-      "de": "Weihnachtsmenü · Menù di Natale",
-      "it": "Menù di Natale",
-      "fr": "Menu de Noël",
-      "en": "Christmas menu",
-      "es": "Menú de Navidad"
+      "de": "Silvestermenü · Menù di San Silvestro",
+      "it": "Menù di San Silvestro",
+      "fr": "Menu de la Saint-Sylvestre",
+      "en": "New Year’s Eve menu",
+      "es": "Menú de Nochevieja"
     },
     "description": {
-      "de": "Unser Weihnachtsmenü in vier Gängen. Menüpreis: CHF 65.00.",
-      "it": "Il nostro menù di Natale in quattro portate. Prezzo del menù: CHF 65.00.",
-      "fr": "Notre menu de Noël en quatre services. Prix du menu : CHF 65.00.",
-      "en": "Our four-course Christmas menu. Menu price: CHF 65.00.",
-      "es": "Nuestro menú de Navidad de cuatro platos. Precio del menú: CHF 65.00."
+      "de": "Unser Silvestermenü am 31. Dezember 2026 · Menüpreis CHF 98.00.",
+      "it": "Il nostro menù di San Silvestro del 31 dicembre 2026 · Prezzo CHF 98.00.",
+      "fr": "Notre menu de la Saint-Sylvestre du 31 décembre 2026 · Prix CHF 98.00.",
+      "en": "Our New Year’s Eve menu on 31 December 2026 · Menu price CHF 98.00.",
+      "es": "Nuestro menú de Nochevieja del 31 de diciembre de 2026 · Precio CHF 98.00."
     },
-    "date": "",
-    "price": "65.00 CHF",
+    "date": "2026-12-31",
+    "price": "98.00 CHF",
     "image": "",
-    "button": "menu",
+    "button": "reserve",
     "menu": [
       {
-        "id": "natale-antipasto",
-        "name": "Antipasto",
-        "description": {
-          "de": "Vorspeise",
-          "it": "Antipasto",
-          "fr": "Entrée",
-          "en": "Starter",
-          "es": "Entrante"
-        },
+        "id": "silvester-aperitivo",
+        "category": "special",
+        "name": "Aperitivo",
         "price": "",
-        "category": "special"
+        "description": {
+          "de": "Apéro",
+          "it": "Aperitivo",
+          "fr": "Apéritif",
+          "en": "Aperitif",
+          "es": "Aperitivo"
+        }
       },
       {
-        "id": "natale-paccheri",
-        "name": "Paccheri con crema di noci e speck",
-        "description": {
-          "de": "Paccheri mit Walnusscreme und Speck",
-          "it": "Paccheri con crema di noci e speck",
-          "fr": "Paccheri à la crème de noix et au speck",
-          "en": "Paccheri with walnut cream and speck",
-          "es": "Paccheri con crema de nueces y speck"
-        },
+        "id": "silvester-capesante",
+        "category": "special",
+        "name": "Capesante allo zafferano",
         "price": "",
-        "category": "special"
+        "description": {
+          "de": "Jakobsmuscheln mit Safran",
+          "it": "Capesante allo zafferano",
+          "fr": "Noix de Saint-Jacques au safran",
+          "en": "Scallops with saffron",
+          "es": "Vieiras con azafrán"
+        }
       },
       {
-        "id": "natale-arrosto",
-        "name": "Arrosto di vitello con patate al forno e verdure",
-        "description": {
-          "de": "Kalbsbraten mit Ofenkartoffeln und Gemüse",
-          "it": "Arrosto di vitello con patate al forno e verdure",
-          "fr": "Rôti de veau, pommes de terre au four et légumes",
-          "en": "Roast veal with oven-roasted potatoes and vegetables",
-          "es": "Asado de ternera con patatas al horno y verduras"
-        },
+        "id": "silvester-paccheri",
+        "category": "special",
+        "name": "Paccheri alla crema di gamberi",
         "price": "",
-        "category": "special"
+        "description": {
+          "de": "Paccheri mit Crevettencreme",
+          "it": "Paccheri alla crema di gamberi",
+          "fr": "Paccheri à la crème de crevettes",
+          "en": "Paccheri with prawn cream",
+          "es": "Paccheri con crema de gambas"
+        }
       },
       {
-        "id": "natale-panna-cotta",
-        "name": "Panna cotta con frutti di bosco",
-        "description": {
-          "de": "Panna cotta mit Waldbeeren",
-          "it": "Panna cotta con frutti di bosco",
-          "fr": "Panna cotta aux fruits des bois",
-          "en": "Panna cotta with forest berries",
-          "es": "Panna cotta con frutos del bosque"
-        },
+        "id": "silvester-sorbetto",
+        "category": "special",
+        "name": "Sorbetto di pere con Williams",
         "price": "",
-        "category": "special"
+        "description": {
+          "de": "Birnensorbet mit Williams",
+          "it": "Sorbetto di pere con Williams",
+          "fr": "Sorbet à la poire au Williams",
+          "en": "Pear sorbet with Williams pear brandy",
+          "es": "Sorbete de pera con Williams"
+        }
+      },
+      {
+        "id": "silvester-vitello",
+        "category": "special",
+        "name": "Bistecca di vitello con burro alle erbe",
+        "price": "",
+        "description": {
+          "de": "Kalbssteak mit Kräuterbutter, Rosmarinkartoffeln und Gemüse",
+          "it": "Bistecca di vitello con burro alle erbe, patate al rosmarino e verdure",
+          "fr": "Steak de veau au beurre aux herbes, pommes de terre au romarin et légumes",
+          "en": "Veal steak with herb butter, rosemary potatoes and vegetables",
+          "es": "Bistec de ternera con mantequilla de hierbas, patatas al romero y verduras"
+        }
+      },
+      {
+        "id": "silvester-dolce",
+        "category": "special",
+        "name": "Dolce di Capodanno",
+        "price": "",
+        "description": {
+          "de": "Silvesterdessert",
+          "it": "Dolce di Capodanno",
+          "fr": "Dessert de la Saint-Sylvestre",
+          "en": "New Year’s Eve dessert",
+          "es": "Postre de Nochevieja"
+        }
       }
     ]
   },

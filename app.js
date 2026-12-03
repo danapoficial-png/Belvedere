@@ -144,10 +144,10 @@
     });
     if(category.special){const link=document.createElement('a');link.className='button menu-special-reserve';link.href='#reserve';link.dataset.i18n='reserveTable';link.addEventListener('click',()=>{window.BelvedereFestive?.reserve('special');const notes=document.getElementById('resNotes');if(notes&&!notes.value.trim())notes.value=model.local(site.special.title,language);});panel.append(link);}
     if(category.event){const links=document.createElement('div');links.className='event-menu-actions';links.innerHTML='<a class="button" href="#reserve" data-event-reserve data-i18n="eventReserve"></a><a class="text-link" href="assets/halloween-menu-poster.jpg" target="_blank" rel="noopener" data-i18n="eventMenuPoster"></a>';const poster=links.querySelector('[target]');if(window.BELVEDERE_INLINE_ASSETS?.['assets/halloween-menu-poster.jpg'])poster.href=window.BELVEDERE_INLINE_ASSETS['assets/halloween-menu-poster.jpg'];panel.append(links);}
-    if(category.id==='silvester'||category.special){
-      const pdf=category.id==='silvester'?'assets/menus/silvester-2026.pdf':'assets/menus/natale-2026.pdf';
-      const a=document.createElement('a');a.className='text-link festive-pdf';a.href=window.BELVEDERE_INLINE_ASSETS?.[pdf]||pdf;a.target='_blank';a.rel='noopener';a.textContent='PDF ↗';a.setAttribute('aria-label',category.id==='silvester'?'Menù di San Silvestro · PDF':'Menù di Natale · PDF');panel.append(a);
-      if(category.id==='silvester'){panel.classList.add('festive-menu');const reserve=document.createElement('a');reserve.className='button menu-special-reserve';reserve.href='#reserve';reserve.dataset.i18n='reserveTable';reserve.addEventListener('click',()=>{const date=document.getElementById('resDate'),notes=document.getElementById('resNotes');date.value='2026-12-31';date.dispatchEvent(new Event('change',{bubbles:true}));if(!notes.value.includes('Silvestro'))notes.value=('Menù di San Silvestro · 31.12.2026\n'+notes.value).trim();});panel.append(reserve);}
+    if(category.special){
+      const pdf='assets/menus/silvester-2026.pdf';
+      const a=document.createElement('a');a.className='text-link festive-pdf';a.href=window.BELVEDERE_INLINE_ASSETS?.[pdf]||pdf;a.target='_blank';a.rel='noopener';a.textContent='PDF ↗';a.setAttribute('aria-label','Menù di San Silvestro · PDF');panel.append(a);
+      if(category.special)panel.classList.add('festive-menu');
     }
     panelsContainer.append(panel);
   });
