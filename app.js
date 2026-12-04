@@ -114,6 +114,10 @@
 
   // La carta se construye desde las categorías editables; la propuesta va primero.
   const model=window.BelvedereModel,site=window.BELVEDERE_SITE;
+  // La novedad caduca automáticamente al finalizar el mes anunciado, según la hora suiza.
+  const newMenuItemsUntil=new Map([['paste-panciotti-limone','2027-01-04']]);
+  const zurichDate=()=>{const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));return `${parts.year}-${parts.month}-${parts.day}`;};
+  const refreshNewBadges=()=>document.querySelectorAll('[data-new-until]').forEach(badge=>{badge.hidden=zurichDate()>badge.dataset.newUntil;});
   const sections=model.menuSections(site).filter(c=>!window.BelvedereFestive||window.BelvedereFestive.active(c.id)),tabsContainer=document.querySelector('.menu-tabs'),panelsContainer=document.getElementById('menuPanels');
   const seasonalEvent=window.BelvedereEvent;
   if(seasonalEvent?.isActive())sections.unshift({id:seasonalEvent.id,label:seasonalEvent.label,event:true});
@@ -138,6 +142,7 @@
       if(category.event&&[0,2,8].includes(index)){const group=document.createElement('h4');group.className='event-course';group.dataset.i18n={0:'eventStarters',2:'eventMains',8:'eventDesserts'}[index];panel.append(group);}
       const row=document.createElement('article');row.className='dish';
       const info=document.createElement('div');info.className='dish-info';const name=document.createElement('h4');name.textContent=dish.name;
+      const newUntil=newMenuItemsUntil.get(dish.id);if(newUntil){const badge=document.createElement('span');badge.className='dish-new-badge';badge.dataset.newUntil=newUntil;badge.textContent='New';name.append(' ',badge);}
       const description=document.createElement('p');if(category.event)description.dataset.eventDishDescription=index;else if(category.special)description.dataset.specialDishDescription=index;else description.dataset.dishDescription=site.menu.findIndex(d=>d.id===dish.id);
       const price=document.createElement('div');price.className='dish-price';price.textContent=dish.price?dish.price+' CHF':'';
       info.append(name,description);row.append(info,price);panel.append(row);
@@ -195,6 +200,7 @@
   compactScreen.addEventListener('change', syncTabOrientation);
   syncTabOrientation();
   selectCategory(sections[0].id);
+  refreshNewBadges();window.setInterval(refreshNewBadges,60_000);
 
   // Galería con desplazamiento táctil y ampliación nativa accesible.
   const wrap = index => (index + galleryItems.length) % galleryItems.length;

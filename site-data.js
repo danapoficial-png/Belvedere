@@ -1,6 +1,6 @@
 window.BELVEDERE_SITE = {
   "schemaVersion": 2,
-  "revision": "belvedere-silvester-2026-12-03",
+  "revision": "belvedere-menu-2026-12-04",
   "defaultLanguage": "de",
   "media": {
     "hero": "assets/hero.webp",
@@ -556,16 +556,16 @@ window.BELVEDERE_SITE = {
       "category": "paste"
     },
     {
-      "id": "paste-girasoli-noci",
+      "id": "paste-panciotti-limone",
       "category": "paste",
-      "name": "Girasoli alle noci e mascarpone con salsa al gorgonzola e noci",
-      "price": "25.50",
+      "name": "Panciotti con capesante e gamberi con salsa al limone",
+      "price": "26.50",
       "description": {
-        "de": "Girasoli mit Baumnuss-Mascarpone-Füllung an Gorgonzolasauce mit Baumnüssen",
-        "it": "Girasoli ripieni di noci e mascarpone, con salsa al gorgonzola e noci",
-        "fr": "Girasoli farcis aux noix et au mascarpone, sauce au gorgonzola et noix",
-        "en": "Girasoli filled with walnuts and mascarpone, with gorgonzola sauce and walnuts",
-        "es": "Girasoli rellenos de nueces y mascarpone, con salsa de gorgonzola y nueces"
+        "de": "Panciotti mit Jakobsmuscheln und Crevetten an Zitronensauce",
+        "it": "Panciotti con capesante e gamberi con salsa al limone",
+        "fr": "Panciotti aux noix de Saint-Jacques et crevettes, sauce au citron",
+        "en": "Panciotti with scallops and prawns in lemon sauce",
+        "es": "Panciotti con vieiras y gambas en salsa de limón"
       }
     },
     {

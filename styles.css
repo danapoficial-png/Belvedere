@@ -166,6 +166,8 @@ h2 em { font-weight: 500; }
 .dish { display: flex; justify-content: space-between; gap: 30px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
 .dish-info { min-width: 0; }
 .dish h4 { font-size: 1rem; margin: 0 0 6px; font-weight: 500; line-height: 1.5; }
+.dish-new-badge { display: inline-block; vertical-align: .12em; margin-left: .38em; padding: .12em .42em; border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent); border-radius: 999px; color: var(--accent); font: 600 .56rem/1.25 var(--sans); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.dish-new-badge[hidden] { display: none; }
 .dish p { font-size: 0.875rem; color: var(--menu-muted); line-height: 1.6; }
 .dish-price { white-space: nowrap; font-size: 1rem; font-variant-numeric: tabular-nums; }
 .dish-price span { font-size: 0.75rem; color: var(--menu-muted); padding-left: 3px; }
@@ -431,3 +433,4 @@ html.motion-paused .reveal { opacity: 1 !important; transform: none !important; 
 .menu-origin h3 {font-size:1rem;margin-top:20px;}
 #allergyHelp {font-size:.8rem;line-height:1.6;margin-top:8px;}
 .dish-info {min-width:0;} .dish-info h4 {overflow-wrap:anywhere;} .dish-price {flex-shrink:0;}
+
