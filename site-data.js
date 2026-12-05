@@ -1,6 +1,6 @@
 window.BELVEDERE_SITE = {
   "schemaVersion": 2,
-  "revision": "belvedere-menu-2026-12-04",
+  "revision": "belvedere-winter-menu-2026-12-05",
   "defaultLanguage": "de",
   "media": {
     "hero": "assets/hero.webp",
@@ -81,16 +81,6 @@ window.BELVEDERE_SITE = {
     }
   },
   "categories": [
-    {
-      "id": "herbstkarte",
-      "label": {
-        "de": "Herbstkarte · Carta d’autunno",
-        "it": "Carta d’autunno",
-        "fr": "Carte d’automne",
-        "en": "Autumn menu",
-        "es": "Carta de otoño"
-      }
-    },
     {
       "id": "antipasti",
       "label": {
@@ -2477,136 +2467,6 @@ window.BELVEDERE_SITE = {
         "fr": "Suisse – Valais · Adrian & Diego Mathier · Cépage: Pinot Noir",
         "en": "Switzerland – Valais · Adrian & Diego Mathier · Grape variety: Pinot Noir",
         "es": "Suiza – Valais · Adrian & Diego Mathier · Variedad de uva: Pinot Noir"
-      }
-    },
-    {
-      "id": "herbst-special-001",
-      "category": "herbstkarte",
-      "name": "Insalata di valerianella con Grana e noci",
-      "price": "14.50",
-      "description": {
-        "de": "Nüsslisalat mit Grana und Baumnüssen",
-        "it": "Valeriana con Grana e noci",
-        "fr": "Mâche au Grana et aux noix",
-        "en": "Lamb’s lettuce with Grana cheese and walnuts",
-        "es": "Canónigos con queso Grana y nueces"
-      }
-    },
-    {
-      "id": "herbst-special-002",
-      "category": "herbstkarte",
-      "name": "Crema di zucca con crostini di pane",
-      "price": "10.50",
-      "description": {
-        "de": "Kürbiscremesuppe mit Brotcroutons",
-        "it": "Crema di zucca con crostini di pane",
-        "fr": "Velouté de courge aux croûtons",
-        "en": "Cream of pumpkin soup with bread croutons",
-        "es": "Crema de calabaza con picatostes"
-      }
-    },
-    {
-      "id": "herbst-special-003",
-      "category": "herbstkarte",
-      "name": "Tortelli di zucca con pomodorini e coriandolo",
-      "price": "25.50",
-      "description": {
-        "de": "Kürbistortelli mit Cherrytomaten und Koriander",
-        "it": "Tortelli di zucca con pomodorini e coriandolo",
-        "fr": "Tortelli à la courge, tomates cerises et coriandre",
-        "en": "Pumpkin tortelli with cherry tomatoes and coriander",
-        "es": "Tortelli de calabaza con tomates cherry y cilantro"
-      }
-    },
-    {
-      "id": "herbst-special-004",
-      "category": "herbstkarte",
-      "name": "Girasoli alle noci e mascarpone con salsa al gorgonzola e noci",
-      "price": "25.50",
-      "description": {
-        "de": "Girasoli mit Baumnuss-Mascarpone-Füllung an Gorgonzolasauce mit Baumnüssen",
-        "it": "Girasoli ripieni di noci e mascarpone, con salsa al gorgonzola e noci",
-        "fr": "Girasoli farcis aux noix et au mascarpone, sauce au gorgonzola et noix",
-        "en": "Girasoli filled with walnuts and mascarpone, with gorgonzola sauce and walnuts",
-        "es": "Girasoli rellenos de nueces y mascarpone, con salsa de gorgonzola y nueces"
-      }
-    },
-    {
-      "id": "herbst-special-005",
-      "category": "herbstkarte",
-      "name": "Fagottini al tartufo con salsa al tartufo",
-      "price": "29.50",
-      "description": {
-        "de": "Trüffelfagottini an Trüffelsauce",
-        "it": "Fagottini al tartufo con salsa al tartufo",
-        "fr": "Fagottini à la truffe, sauce à la truffe",
-        "en": "Truffle fagottini with truffle sauce",
-        "es": "Fagottini de trufa con salsa de trufa"
-      }
-    },
-    {
-      "id": "herbst-special-006",
-      "category": "herbstkarte",
-      "name": "Controfiletto di cinghiale con salsa ai porcini",
-      "price": "36.50",
-      "description": {
-        "de": "Wildschwein-Entrecôte an Steinpilzsauce, dazu Spätzli und Rosenkohl",
-        "it": "Controfiletto di cinghiale con salsa ai porcini, spätzli e cavolini di Bruxelles",
-        "fr": "Entrecôte de sanglier à la sauce aux cèpes, spätzli et choux de Bruxelles",
-        "en": "Wild boar sirloin with porcini sauce, spätzli and Brussels sprouts",
-        "es": "Entrecot de jabalí con salsa de boletus, spätzli y coles de Bruselas"
-      }
-    },
-    {
-      "id": "herbst-special-007",
-      "category": "herbstkarte",
-      "name": "Scaloppine di capriolo con salsa ai finferli",
-      "price": "39.50",
-      "description": {
-        "de": "Rehschnitzel an Eierschwämmlisauce, dazu Spätzli und Rosenkohl",
-        "it": "Scaloppine di capriolo con salsa ai finferli, spätzli e cavolini di Bruxelles",
-        "fr": "Escalopes de chevreuil à la sauce aux chanterelles, spätzli et choux de Bruxelles",
-        "en": "Roe deer escalopes with chanterelle sauce, spätzli and Brussels sprouts",
-        "es": "Escalopes de corzo con salsa de rebozuelos, spätzli y coles de Bruselas"
-      }
-    },
-    {
-      "id": "herbst-special-008",
-      "category": "herbstkarte",
-      "name": "Pizza Autunno",
-      "price": "25.50",
-      "description": {
-        "de": "Herbstpizza: Artischockencreme, Mortadella, Baumnüsse und Mozzarella",
-        "it": "Pizza d’autunno: crema di carciofi, mortadella, noci e mozzarella",
-        "fr": "Pizza d’automne : crème d’artichauts, mortadelle, noix et mozzarella",
-        "en": "Autumn pizza: artichoke cream, mortadella, walnuts and mozzarella",
-        "es": "Pizza de otoño: crema de alcachofas, mortadela, nueces y mozzarella"
-      }
-    },
-    {
-      "id": "herbst-special-009",
-      "category": "herbstkarte",
-      "name": "Vermicelles con panna",
-      "price": "11.00",
-      "description": {
-        "de": "Vermicelles mit Rahm",
-        "it": "Vermicelles di castagne con panna",
-        "fr": "Vermicelles de marrons à la crème",
-        "en": "Chestnut vermicelles with cream",
-        "es": "Vermicelles de castaña con nata"
-      }
-    },
-    {
-      "id": "herbst-special-010",
-      "category": "herbstkarte",
-      "name": "Vermicelles con gelato alla vaniglia e panna",
-      "price": "14.50",
-      "description": {
-        "de": "Vermicelles mit Vanilleeis und Rahm",
-        "it": "Vermicelles di castagne con gelato alla vaniglia e panna",
-        "fr": "Vermicelles de marrons avec glace à la vanille et crème",
-        "en": "Chestnut vermicelles with vanilla ice cream and cream",
-        "es": "Vermicelles de castaña con helado de vainilla y nata"
       }
     }
   ],
