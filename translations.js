@@ -17,10 +17,18 @@ originHeading|Herkunft & Hinweise|Provenienza e informazioni|Origine et informat
 menuSourceNote|Gerichte und Beschreibungen entsprechen der Originalkarte des Restaurants.|Piatti e descrizioni corrispondono alla carta originale del ristorante.|Les plats et descriptions suivent la carte originale du restaurant.|Dishes and descriptions follow the restaurant’s original menu.|Los platos y las descripciones siguen la carta original del restaurante.
 
 skip|Zum Inhalt|Vai al contenuto|Aller au contenu|Skip to content|Ir al contenido
+holidayKicker|FESTTAGE · 2026 / 2027|FESTIVITÀ · 2026 / 2027|FÊTES · 2026 / 2027|HOLIDAYS · 2026 / 2027|FESTIVIDADES · 2026 / 2027
+holidayTitle|Öffnungszeiten während der Festtage|Orari di apertura durante le feste|Horaires d’ouverture pendant les fêtes|Holiday opening hours|Horario durante las fiestas
+holidayClosed|Geschlossen|Chiuso|Fermé|Closed|Cerrado
+holidayChristmas|11.00–15.00 Uhr|11:00–15:00|11 h–15 h|11:00–15:00|11:00–15:00
+holidayRegular|Reguläre Öffnungszeiten|Orari abituali|Horaires habituels|Regular opening hours|Horario habitual
+holidayNewYearEve|Ab 17.30 Uhr geöffnet|Aperto dalle 17:30|Ouvert dès 17 h 30|Open from 17:30|Abierto desde las 17:30
+holidayWishes|Wir wünschen Ihnen frohe Festtage und einen guten Start ins neue Jahr!|Vi auguriamo buone feste e un felice anno nuovo!|Nous vous souhaitons de belles fêtes et une heureuse année !|We wish you happy holidays and a wonderful start to the new year!|¡Les deseamos felices fiestas y un buen comienzo de año!
 navigation|Hauptnavigation|Navigazione principale|Navigation principale|Main navigation|Navegación principal
 navAbout|La casa|La casa|La maison|La casa|La casa
 navMenu|Speisekarte|Il menù|La carte|The menu|La carta
 navGallery|Momente|Momenti|Instants|Moments|Momentos
+navOrder|Bestellen|Ordina|Commander|Order|Pedidos
 navContact|Kontakt|Contatti|Contact|Contact|Contacto
 language|Sprache|Lingua|Langue|Language|Idioma
 theme|Helle oder dunkle Darstellung wählen|Passa al tema chiaro o scuro|Passer au thème clair ou sombre|Switch between light and dark|Cambiar entre modo claro y oscuro
@@ -56,6 +64,7 @@ headingMeat|Pesce & Carne|Pesce & Carne|Poissons et viandes|Fish & meat|Pescado 
 special|Spezialmenü|Menù speciale|Menu spécial|Special menu|Menú especial
 takeawaySmall|Alle Gerichte auch zum Mitnehmen.|Tutti i piatti anche da asporto.|Tous les plats aussi à emporter.|Every dish is also available to take away.|Todos los platos también para llevar.
 order|Bestellen|Ordina|Commander|Order|Pedir
+whatsappPizzaOrder|Pizzen per WhatsApp bestellen|Ordina le pizze su WhatsApp|Commander des pizzas sur WhatsApp|Order pizzas on WhatsApp|Pedir pizzas por WhatsApp
 galleryOrigin|Ein kleiner Einblick in unser Zuhause.|Uno sguardo a casa nostra.|Un aperçu de notre maison.|A glimpse into our home.|Un vistazo a nuestra casa.
 galleryTitle|Hier lässt es sich<br><em>gut sein.</em>|Qui è bello<br><em>stare insieme.</em>|Ici, on prend<br><em>le temps de vivre.</em>|Make yourself<br><em>at home.</em>|Aquí apetece<br><em>quedarse.</em>
 previous|Vorheriges Bild|Immagine precedente|Image précédente|Previous image|Imagen anterior
@@ -336,3 +345,4 @@ Ossobuco de ternera`
   };
   window.BELVEDERE_DISH_TRANSLATIONS = Object.fromEntries(Object.entries(descriptions).map(([language, value]) => [language,value.trim().split('\n')]));
 })();
+

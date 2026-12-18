@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#461622">
+  <meta name="description" content="Bestelle deine Pizza vom Ristorante Belvedere direkt über WhatsApp.">
+  <title>Pizza bestellen · Ristorante Belvedere</title>
+  <link rel="icon" href="favicon.ico?v=logo2" sizes="any">
+  <link rel="icon" href="assets/favicon.svg?v=logo2" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="bestellen.css">
+  <script src="config.js" defer></script>
+  <script src="data-model.js" defer></script>
+  <script src="site-data.js" defer></script>
+  <script src="bestellen.js" defer></script>
+</head>
+<body class="order-page">
+  <div class="topline" aria-hidden="true"></div>
+  <header class="order-header">
+    <a class="brand" href="index.html" aria-label="Belvedere — zurück zur Originalseite">
+      <img src="assets/logo-header-gold.png" alt="Belvedere Ristorante" width="194" height="66">
+    </a>
+    <div class="header-actions">
+      <a class="back-menu" id="back-menu" href="index.html"></a>
+      <label class="language-control">
+        <span class="sr-only" data-copy="language"></span>
+        <select id="order-language" aria-label="Sprache auswählen">
+          <option value="de">DE</option><option value="it">IT</option><option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option>
+        </select>
+      </label>
+      <a class="direct" id="direct-chat" href="https://wa.me/41617314287" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </header>
+
+  <section id="order-intake" class="intake-screen" aria-labelledby="intake-title">
+    <div class="intake-shell">
+      <p class="step-kicker"><span class="step-number">01</span><span data-copy="stepPickup"></span></p>
+      <p class="eyebrow" data-copy="intakeKicker"></p>
+      <h1 id="intake-title" data-copy="intakeTitle"></h1>
+      <p class="intake-description" data-copy="intakeDescription"></p>
+
+      <div class="choice-grid" role="group" aria-label="Abholung oder Lieferung">
+        <button class="choice is-selected" id="choice-pickup" type="button" data-mode="pickup" aria-pressed="true">
+          <span class="choice-icon" aria-hidden="true">⌂</span>
+          <span class="choice-copy"><strong data-copy="pickupTitle"></strong><small data-copy="pickupDescription"></small></span>
+        </button>
+        <button class="choice" id="choice-delivery" type="button" data-mode="delivery" aria-pressed="false">
+          <span class="choice-icon" aria-hidden="true">✦</span>
+          <span class="choice-copy"><strong data-copy="deliveryTitle"></strong><small data-copy="deliveryDescription"></small></span>
+        </button>
+      </div>
+
+      <div class="route-details" id="pickup-info">
+        <strong data-copy="pickupAt"></strong>
+        <span>Flühstrasse 30 · 4114 Hofstetten-Flüh</span>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Ristorante%20Belvedere%20Fl%C3%BChstrasse%2030%204114%20Hofstetten-Fl%C3%BCh" target="_blank" rel="noopener noreferrer" data-copy="directions"></a>
+      </div>
+      <div class="delivery-fields" id="delivery-fields" hidden>
+        <label for="delivery-address" data-copy="addressLabel"></label>
+        <input id="delivery-address" type="text" autocomplete="street-address" data-placeholder="addressPlaceholder">
+        <p class="field-help" data-copy="deliveryHelp"></p>
+      </div>
+      <p class="form-error" id="address-error" role="alert" hidden></p>
+      <button class="primary-button intake-next" id="intake-next" type="button">
+        <span data-copy="continueMenu"></span><span aria-hidden="true">↗</span>
+      </button>
+      <p class="fine-print" data-copy="noPayment"></p>
+    </div>
+  </section>
+
+  <main id="order-content" class="order-content" hidden>
+    <section class="order-hero" aria-labelledby="page-title">
+      <img class="order-hero-image" src="assets/hero.webp" alt="Die Terrasse des Belvedere im warmen Abendlicht">
+      <div class="order-hero-shade"></div>
+      <div class="order-hero-copy">
+        <p class="eyebrow" data-copy="pageKicker"></p>
+        <h1 id="page-title" data-copy="pageTitle"></h1>
+        <p data-copy="pageDescription"></p>
+      </div>
+    </section>
+
+    <div class="order-wrap">
+      <div class="callout" role="note">
+        <span class="callout-icon" aria-hidden="true">ⓘ</span>
+        <p><strong data-copy="noticeTitle"></strong> <span data-copy="noticeText"></span></p>
+      </div>
+
+      <div class="order-layout">
+        <section class="menu-area" aria-labelledby="pizza-heading">
+          <div class="menu-head">
+            <h2 id="pizza-heading" data-copy="pizzaTitle"></h2>
+            <span id="pizza-count" class="count-label"></span>
+          </div>
+          <div class="category-tabs" role="tablist" aria-label="Bestellkategorien">
+            <button class="category-tab is-active" type="button" role="tab" aria-selected="true" data-category="pizza">
+              <span class="category-name" data-copy="pizzaCategory"></span><small data-copy="availableNow"></small>
+            </button>
+            <button class="category-tab" type="button" role="tab" aria-selected="false" aria-disabled="true" disabled>
+              <span class="category-name" data-copy="pastaCategory"></span><small data-copy="notReady"></small>
+            </button>
+            <button class="category-tab" type="button" role="tab" aria-selected="false" aria-disabled="true" disabled>
+              <span class="category-name" data-copy="meatCategory"></span><small data-copy="notReady"></small>
+            </button>
+          </div>
+          <div id="pizza-grid" class="pizza-grid"></div>
+        </section>
+
+        <aside id="cart" class="cart" aria-labelledby="cart-title">
+          <div class="cart-heading">
+            <h2 id="cart-title" data-copy="cartTitle"></h2>
+            <p data-copy="cartIntro"></p>
+          </div>
+          <ol class="progress-steps" aria-label="Bestellschritte">
+            <li class="progress-step is-complete" data-step="1"><span>01</span><small data-copy="stepPickupShort"></small></li>
+            <li class="progress-step is-current" data-step="2"><span>02</span><small data-copy="stepMenu"></small></li>
+            <li class="progress-step" data-step="3"><span>03</span><small data-copy="stepSend"></small></li>
+          </ol>
+
+          <div class="mode-summary">
+            <span class="mode-summary-label" id="mode-summary-label"></span>
+            <span class="mode-summary-text" id="mode-summary-text"></span>
+            <button type="button" class="text-button" id="back-to-intake" data-copy="changeMode"></button>
+          </div>
+
+          <section class="cart-selection" aria-labelledby="selection-title">
+            <div class="substep-title"><span class="substep-number">02</span><h3 id="selection-title" data-copy="stepMenuTitle"></h3></div>
+            <p class="empty" id="empty" data-copy="empty"></p>
+            <ul id="cart-list" class="cart-list" hidden></ul>
+            <div id="total-row" class="total" hidden><span data-copy="subtotal"></span><strong id="total">0.00 CHF</strong></div>
+            <p id="total-note" class="total-note" hidden data-copy="totalNote"></p>
+            <button class="primary-button next-step" id="to-special" type="button" disabled>
+              <span data-copy="continueToSpecial"></span><span aria-hidden="true">↗</span>
+            </button>
+          </section>
+
+          <section id="step-three" class="step-three" aria-labelledby="special-heading" hidden>
+            <div class="substep-title"><span class="substep-number is-filled">03</span><h3 id="special-heading" data-copy="stepThreeTitle"></h3></div>
+            <label for="special" data-copy="specialLabel"></label>
+            <textarea id="special" rows="3" data-placeholder="specialPlaceholder"></textarea>
+            <p class="field-help" data-copy="specialHelp"></p>
+            <button class="text-button back-selection" id="back-to-selection" type="button" data-copy="backToSelection"></button>
+            <button class="primary-button send-order" id="send-order" type="button" disabled>
+              <span aria-hidden="true">✦</span><span data-copy="sendOrder"></span>
+            </button>
+            <p class="confirm-note" data-copy="confirmNote"></p>
+          </section>
+        </aside>
+      </div>
+    </div>
+    <footer class="order-footer"><span>✦</span><span data-copy="footer"></span><span>✦</span></footer>
+  </main>
+
+  <button id="mobile-checkout" class="mobile-checkout" type="button" hidden>
+    <span id="mobile-checkout-count"></span><span aria-hidden="true">↗</span>
+  </button>
+</body>
+</html>

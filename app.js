@@ -138,6 +138,9 @@
     const noteKey={paste:'pastaNote',pizze:'pizzaNote',carne:'sidesNote'}[category.id];if(noteKey){const note=document.createElement('p');note.className='menu-dietary-note';note.dataset.i18n=noteKey;panel.append(note);}
     if(category.event){const details=document.createElement('p');details.className='event-menu-date';details.dataset.i18n='eventDate';panel.append(details);}
     const entries=category.event?seasonalEvent.menu:category.special?site.special.menu:site.menu.filter(d=>d.category===category.id);
+    if(category.id==='pizze'){
+      const orderLink=document.createElement('a');orderLink.className='button whatsapp-pizza-order-button';orderLink.href='bestellen.html';orderLink.dataset.i18n='whatsappPizzaOrder';panel.append(orderLink);
+    }
     entries.forEach((dish,index)=>{
       if(category.event&&[0,2,8].includes(index)){const group=document.createElement('h4');group.className='event-course';group.dataset.i18n={0:'eventStarters',2:'eventMains',8:'eventDesserts'}[index];panel.append(group);}
       const row=document.createElement('article');row.className='dish';

@@ -434,3 +434,10 @@ html.motion-paused .reveal { opacity: 1 !important; transform: none !important; 
 #allergyHelp {font-size:.8rem;line-height:1.6;margin-top:8px;}
 .dish-info {min-width:0;} .dish-info h4 {overflow-wrap:anywhere;} .dish-price {flex-shrink:0;}
 
+/* A small order entry in the original navigation, matching the existing gold palette. */
+.desktop-nav a.nav-order { padding: 8px 12px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; }
+.desktop-nav a.nav-order::after { display: none; }
+.desktop-nav a.nav-order:hover { background: var(--accent); color: var(--button-ink); }
+.mobile-nav a.nav-order { color: var(--accent); }
+.menu-panel .whatsapp-pizza-order-button { margin: 0 0 20px; }
+
