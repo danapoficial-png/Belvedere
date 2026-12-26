@@ -13,3 +13,21 @@
 .winter-season #about,.winter-season #menu,.winter-season #gallery,.winter-season #reserve,.winter-season #contact,.winter-season #festive{position:relative;isolation:isolate}.winter-detail{position:absolute;pointer-events:none;user-select:none;z-index:0;display:block}.winter-detail svg{width:100%;height:100%;display:block}.winter-detail-left{left:0;top:44%;width:clamp(22px,4vw,58px);height:100px;transform:rotate(-12deg)}.winter-detail-right{right:0;top:68%;width:clamp(24px,4vw,60px);height:100px;transform:rotate(12deg)}.winter-detail-top{right:5%;top:3px;width:120px;height:60px}.winter-detail-bottom{left:3%;bottom:0;width:90px;height:50px}.winter-detail-stars{left:1%;top:15%;width:32px;height:70px;opacity:.65;animation:winter-glow 6s ease-in-out infinite alternate}.winter-season .about-main-photo,.winter-season .about-food-photo,.winter-season .gallery-photo{position:relative}.winter-season .about-main-photo:after,.winter-season .about-food-photo:after{content:'';position:absolute;left:0;right:0;top:0;height:14px;pointer-events:none;border-radius:50% 20% 50% 30%;background:linear-gradient(#fff,#e3f0f4);box-shadow:0 3px 6px #173c3620}.winter-season .gallery-photo{box-shadow:0 -5px 0 #edf6fa,0 -7px 0 #c8dee6}.winter-season .reservation-form{border-top:5px solid #e8f2f6}.winter-season .festive-card:before{height:9px;background:#f2f8fb;border-radius:0 0 65% 30%}.winter-season .marquee{border-top:3px solid #e8f2f6;border-bottom:3px solid #e8f2f6}.winter-season .festive-heading:before{content:'✦  ·  ❄  ·  ✦';display:block;color:#d8b969;letter-spacing:.45em;font-size:1.4rem;margin-bottom:24px}.winter-season .hours{position:relative}.winter-season .hours:after{content:'❄';position:absolute;right:2px;top:0;font-size:28px;color:#8fb6c5;pointer-events:none}@keyframes winter-glow{from{opacity:.65}to{opacity:1}}@media(max-width:700px){.winter-detail-top{width:80px;height:40px;right:4%;top:0}.winter-detail-left,.winter-detail-right{width:22px;height:65px}.winter-detail-bottom{width:65px;height:35px}.winter-detail-stars{width:15px;height:40px;left:0}.winter-season .winter-lights{height:12px;bottom:-9px;background-size:90px 14px}.winter-season .festive-heading:before{font-size:1rem}}@media(prefers-reduced-motion:reduce){.winter-detail-stars,.winter-season .winter-lights{animation:none}}
 
 .winter-lights{display:none}.winter-season .winter-lights{display:block;width:100%;border:0;transform:none;z-index:5}.winter-detail{overflow:hidden}
+
+/* Pasta e Vino: cartel completo y detalles legibles también en móvil. */
+.event-pasta-card{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(220px,.82fr) minmax(0,1.18fr);gap:clamp(24px,4vw,56px);align-items:start;text-align:left;padding:clamp(22px,3vw,42px);background:radial-gradient(ellipse at 100% 0,#9d723a33,transparent 50%),#38131f;color:#fcf7ec;border-color:#c6a369}
+.event-poster{display:block;border-radius:5px;overflow:hidden;box-shadow:0 8px 25px #0004}
+.event-poster img{display:block;width:100%;height:auto}
+.event-pasta-body h3{margin:0 0 14px;color:#f2cd7e}
+.event-pasta-body>p:not(.festive-price){line-height:1.65;margin:0 0 20px;color:#f2e4da}
+.event-buffet-list{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.event-buffet-list li{padding:9px 0;border-bottom:1px solid #f2cd7e35;display:grid;gap:2px}
+.event-buffet-list strong{font:500 1.05rem/1.3 Georgia,serif;color:#f2cd7e}
+.event-buffet-list span{font-size:.85rem;line-height:1.4}
+.event-pasta-body .festive-price{color:#f2cd7e;margin:16px 0}
+.event-sponsor{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;margin:20px 0 0;border:1px solid #b79a624d;border-radius:8px;background:#35121e;color:#fcf7ec;max-width:100%}
+.event-sponsor span{font:500 .74rem/1.4 var(--sans,Arial,sans-serif);letter-spacing:.035em;color:#f2cd7e}
+.event-sponsor img{width:135px;height:auto;display:block}
+.festive-menu .event-sponsor{justify-content:flex-start}
+@media(max-width:700px){.event-pasta-card{grid-template-columns:1fr}.event-poster{max-width:380px;margin:auto}.event-buffet-list{grid-template-columns:1fr 1fr}}
+@media(max-width:360px){.event-buffet-list{grid-template-columns:1fr}}

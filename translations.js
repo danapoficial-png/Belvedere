@@ -16,6 +16,7 @@ sidesNote|Beilagen: Pommes frites, Rösti, Nudeln, Risotto, Polenta.|Contorni: p
 originHeading|Herkunft & Hinweise|Provenienza e informazioni|Origine et informations|Origin & information|Procedencia e información
 menuSourceNote|Gerichte und Beschreibungen entsprechen der Originalkarte des Restaurants.|Piatti e descrizioni corrispondono alla carta originale del ristorante.|Les plats et descriptions suivent la carte originale du restaurant.|Dishes and descriptions follow the restaurant’s original menu.|Los platos y las descripciones siguen la carta original del restaurante.
 
+viewEventPoster|Plakat ansehen|Guarda la locandina|Voir l’affiche|View the poster|Ver el cartel
 skip|Zum Inhalt|Vai al contenuto|Aller au contenu|Skip to content|Ir al contenido
 holidayKicker|FESTTAGE · 2026 / 2027|FESTIVITÀ · 2026 / 2027|FÊTES · 2026 / 2027|HOLIDAYS · 2026 / 2027|FESTIVIDADES · 2026 / 2027
 holidayTitle|Öffnungszeiten während der Festtage|Orari di apertura durante le feste|Horaires d’ouverture pendant les fêtes|Holiday opening hours|Horario durante las fiestas

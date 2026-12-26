@@ -1,24 +1,66 @@
-/* Menú especial editable de temporada; campaña de Nochevieja 2026. */
+/* Evento especial de Belvedere. La fecha, la carta y el precio vienen de site-data.js. */
 (() => {
-  const M=window.BelvedereModel,site=window.BELVEDERE_SITE;
+  'use strict';
+  const M=window.BelvedereModel, site=window.BELVEDERE_SITE;
   const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const active=()=>site.special.visible&&(!site.special.date||today()<=site.special.date);
-  window.BelvedereFestive={active:id=>id==='special'?active():true};
-  const labels={de:['BESONDERER ABEND IM BELVEDERE','Der Jahreswechsel am Tisch.','Menü am 31. Dezember 2026','Für Silvester reservieren','Originalmenü · PDF','Menüpreis','Festmenü'],it:['UNA SERATA SPECIALE AL BELVEDERE','L’ultimo brindisi dell’anno.','Menù del 31 dicembre 2026','Prenota per San Silvestro','Menù originale · PDF','Prezzo del menù','Menù speciale'],fr:['UNE SOIRÉE SPÉCIALE AU BELVEDERE','Le dernier dîner de l’année.','Menu du 31 décembre 2026','Réserver pour la Saint-Sylvestre','Menu original · PDF','Prix du menu','Menu spécial'],en:['A SPECIAL EVENING AT BELVEDERE','The year’s final toast.','Menu on 31 December 2026','Book for New Year’s Eve','Original menu · PDF','Menu price','Special menu'],es:['UNA NOCHE ESPECIAL EN BELVEDERE','La última cena del año.','Menú del 31 de diciembre de 2026','Reservar para Nochevieja','Menú original · PDF','Precio del menú','Menú especial']};
-  const section=document.createElement('section');section.id='festive';section.className='festive-section section';section.setAttribute('aria-labelledby','festiveTitle');document.querySelector('.hero').after(section);
+  const labels={
+    de:['BESONDERER ABEND IM BELVEDERE','Ein italienischer Abend.','Ab 18.30 Uhr','Für den Abend reservieren','Plakat ansehen','Preis pro Person','Spezialmenü','Mit Unterstützung von'],
+    it:['UNA SERATA SPECIALE AL BELVEDERE','Una serata italiana.','Dalle 18:30','Prenota per la serata','Guarda la locandina','Prezzo a persona','Menù speciale','Con il supporto di'],
+    fr:['UNE SOIRÉE SPÉCIALE AU BELVEDERE','Une soirée italienne.','Dès 18 h 30','Réserver pour la soirée','Voir l’affiche','Prix par personne','Menu spécial','Avec le soutien de'],
+    en:['A SPECIAL EVENING AT BELVEDERE','An Italian evening.','From 18:30','Book for the evening','View the poster','Price per person','Special menu','With support from'],
+    es:['UNA NOCHE ESPECIAL EN BELVEDERE','Una velada italiana.','Desde las 18:30','Reservar para la velada','Ver el cartel','Precio por persona','Menú especial','Con el apoyo de']
+  };
+  const campaign=()=>M.local(site.special.title,'de')==='Pasta e Vino';
+  const section=document.createElement('section');section.id='festive';section.className='festive-section section';section.setAttribute('aria-labelledby','festiveTitle');
+  (document.getElementById('holidayHours')||document.querySelector('.hero')).after(section);
   const quick=document.createElement('nav');quick.className='festive-shortcuts';document.querySelector('.menu-layout').before(quick);
-  const snow=document.createElement('div');snow.className='festive-snow';snow.setAttribute('aria-hidden','true');for(let i=0;i<22;i++){const d=document.createElement('i');d.style.cssText=`--x:${(i*47)%100}%;--delay:-${i%13}s;--duration:${12+i%9}s;--size:${2+i%4}px`;snow.append(d);}document.querySelector('.hero').append(snow);
+  const snow=document.createElement('div');snow.className='festive-snow';snow.setAttribute('aria-hidden','true');
+  for(let i=0;i<22;i++){const d=document.createElement('i');d.style.cssText='--x:'+((i*47)%100)+'%;--delay:-'+(i%13)+'s;--duration:'+(12+i%9)+'s;--size:'+(2+i%4)+'px';snow.append(d);}
+  document.querySelector('.hero').append(snow);
   let lang=site.defaultLanguage;
-  function reserve(){if(!active())return;const date=document.getElementById('resDate'),notes=document.getElementById('resNotes');date.value=site.special.date;date.dispatchEvent(new Event('change',{bubbles:true}));const title=M.local(site.special.title,lang);if(!notes.value.includes(title))notes.value=(title+' · 31.12.2026\n'+notes.value).trim();}
-  window.BelvedereFestive.reserve=reserve;
-  function render(language){lang=language;const l=labels[lang]||labels.de,show=active();section.hidden=!show;quick.hidden=!show;snow.hidden=!show;document.documentElement.classList.toggle('festive-season',show);section.replaceChildren();quick.replaceChildren();quick.setAttribute('aria-label',l[6]);if(!show)return;
-    const head=document.createElement('header');head.className='festive-heading';head.innerHTML='<p class="eyebrow"></p><h2 id="festiveTitle"></h2><p></p>';head.children[0].textContent=l[0];head.children[1].textContent=l[1];head.children[2].textContent=l[2];section.append(head);
-    const grid=document.createElement('div');grid.className='festive-grid';section.append(grid);const card=document.createElement('article');card.id='festive-special';card.className='festive-card silvester';
-    const time=document.createElement('time');time.dateTime=site.special.date;time.textContent=new Intl.DateTimeFormat(lang,{dateStyle:'long',timeZone:'Europe/Zurich'}).format(new Date(site.special.date+'T12:00:00Z'));const symbol=document.createElement('span');symbol.className='festive-ornament';symbol.setAttribute('aria-hidden','true');symbol.textContent='✦';const title=document.createElement('h3');title.textContent=M.local(site.special.title,lang);card.append(symbol,time,title);
-    const list=document.createElement('ol');list.className='festive-courses';site.special.menu.forEach(d=>{const li=document.createElement('li'),name=document.createElement('h4'),description=document.createElement('p');name.textContent=d.name;description.textContent=M.local(d.description,lang);li.append(name,description);list.append(li);});card.append(list);
-    const bottom=document.createElement('div');bottom.className='festive-card-bottom';const price=document.createElement('p');price.className='festive-price';price.textContent=site.special.price;const cap=document.createElement('small');cap.textContent=l[5];price.prepend(cap);bottom.append(price);const button=document.createElement('a');button.className='button';button.href='#reserve';button.textContent=l[3];button.addEventListener('click',reserve);bottom.append(button);const pdf=document.createElement('a');pdf.className='festive-download';pdf.href=window.BELVEDERE_INLINE_ASSETS?.['assets/menus/silvester-2026.pdf']||'assets/menus/silvester-2026.pdf';pdf.textContent=l[4];pdf.target='_blank';pdf.rel='noopener';bottom.append(pdf);card.append(bottom);grid.append(card);
-    const shortcut=document.createElement('a');shortcut.href='#'+card.id;shortcut.textContent='✦ '+M.local(site.special.title,lang)+' · 31.12';quick.append(shortcut);
+  const dateText=()=>site.special.date?new Intl.DateTimeFormat(lang,{dateStyle:'long',timeZone:'Europe/Zurich'}).format(new Date(site.special.date+'T12:00:00Z')):'';
+  function appendSponsor(parent,language){
+    if(!campaign())return;
+    const l=labels[language]||labels.de,box=document.createElement('div');box.className='event-sponsor';
+    const label=document.createElement('span');label.textContent=l[7];
+    const logo=document.createElement('img');logo.src=window.BELVEDERE_INLINE_ASSETS?.['assets/kaufmann-gold.png']||'assets/kaufmann-gold.png';logo.alt='Kaufmann Wine & Drinks';logo.width=254;logo.height=80;logo.loading='lazy';
+    box.append(label,logo);parent.append(box);
   }
-  const previous=window.BelvedereRenderExtras;window.BelvedereRenderExtras=language=>{previous(language);document.getElementById('specialFeature').hidden=true;render(language);};
+  function reserve(){
+    if(!active())return;
+    const date=document.getElementById('resDate'),notes=document.getElementById('resNotes');
+    if(site.special.date){date.value=site.special.date;date.dispatchEvent(new Event('change',{bubbles:true}));}
+    const title=M.local(site.special.title,lang);
+    if(!notes.value.includes(title))notes.value=(title+' · '+dateText()+'\n'+notes.value).trim();
+  }
+  window.BelvedereFestive={active:id=>id==='special'?active():true,reserve,appendSponsor};
+  function render(language){
+    lang=language;const l=labels[lang]||labels.de,show=active();
+    section.hidden=!show;quick.hidden=!show;snow.hidden=!show;document.documentElement.classList.toggle('festive-season',show);
+    section.replaceChildren();quick.replaceChildren();quick.setAttribute('aria-label',l[6]);if(!show)return;
+    const head=document.createElement('header');head.className='festive-heading';
+    const kicker=document.createElement('p');kicker.className='eyebrow';kicker.textContent=l[0];
+    const heading=document.createElement('h2');heading.id='festiveTitle';heading.textContent=M.local(site.special.title,lang);
+    const date=document.createElement('p');date.textContent=[dateText(),campaign()?l[2]:''].filter(Boolean).join(' · ');
+    head.append(kicker,heading,date);section.append(head);
+    const card=document.createElement('article');card.id='festive-special';card.className='festive-card silvester event-pasta-card';section.append(card);
+    if(site.special.image){
+      const poster=document.createElement('a');poster.className='event-poster';poster.href=window.BELVEDERE_INLINE_ASSETS?.[site.special.image]||site.special.image;poster.target='_blank';poster.rel='noopener';poster.setAttribute('aria-label',l[4]);
+      const img=document.createElement('img');img.src=poster.href;img.alt=M.local(site.special.title,lang);img.loading='lazy';img.width=701;img.height=1023;poster.append(img);card.append(poster);
+    }
+    const body=document.createElement('div');body.className='event-pasta-body';card.append(body);
+    const title=document.createElement('h3');title.textContent=M.local(site.special.title,lang);body.append(title);
+    const desc=document.createElement('p');desc.textContent=M.local(site.special.description,lang);body.append(desc);
+    const list=document.createElement('ul');list.className='event-buffet-list';
+    site.special.menu.forEach(d=>{const li=document.createElement('li'),name=document.createElement('strong'),detail=document.createElement('span');name.textContent=d.name;detail.textContent=M.local(d.description,lang);li.append(name,detail);list.append(li);});body.append(list);
+    const price=document.createElement('p');price.className='festive-price';const cap=document.createElement('small');cap.textContent=l[5];price.append(cap,document.createTextNode(site.special.price));body.append(price);
+    const button=document.createElement('a');button.className='button';button.href='#reserve';button.textContent=l[3]+' ↗';button.addEventListener('click',reserve);body.append(button);
+    if(site.special.image){const link=document.createElement('a');link.className='festive-download';link.href=window.BELVEDERE_INLINE_ASSETS?.[site.special.image]||site.special.image;link.target='_blank';link.rel='noopener';link.textContent=l[4]+' ↗';body.append(link);}
+    appendSponsor(body,lang);
+    const shortcut=document.createElement('a');shortcut.href='#'+card.id;shortcut.textContent='✦ '+M.local(site.special.title,lang)+' · '+dateText();quick.append(shortcut);
+  }
+  const previous=window.BelvedereRenderExtras;
+  window.BelvedereRenderExtras=language=>{previous(language);document.getElementById('specialFeature').hidden=true;render(language);};
   let day=today();setInterval(()=>{if(day!==today()){day=today();render(lang);window.dispatchEvent(new Event('belvedere-festive-expired'));}},30000);
 })();

@@ -1,6 +1,6 @@
 window.BELVEDERE_SITE = {
   "schemaVersion": 2,
-  "revision": "belvedere-winter-menu-2026-12-05",
+  "revision": "belvedere-pasta-e-vino-2026-12-26",
   "defaultLanguage": "de",
   "media": {
     "hero": "assets/hero.webp",
@@ -2473,100 +2473,100 @@ window.BELVEDERE_SITE = {
   "special": {
     "visible": true,
     "title": {
-      "de": "Silvestermenü · Menù di San Silvestro",
-      "it": "Menù di San Silvestro",
-      "fr": "Menu de la Saint-Sylvestre",
-      "en": "New Year’s Eve menu",
-      "es": "Menú de Nochevieja"
+      "de": "Pasta e Vino",
+      "it": "Pasta e Vino",
+      "fr": "Pasta e Vino",
+      "en": "Pasta e Vino",
+      "es": "Pasta e Vino"
     },
     "description": {
-      "de": "Unser Silvestermenü am 31. Dezember 2026 · Menüpreis CHF 98.00.",
-      "it": "Il nostro menù di San Silvestro del 31 dicembre 2026 · Prezzo CHF 98.00.",
-      "fr": "Notre menu de la Saint-Sylvestre du 31 décembre 2026 · Prix CHF 98.00.",
-      "en": "Our New Year’s Eve menu on 31 December 2026 · Menu price CHF 98.00.",
-      "es": "Nuestro menú de Nochevieja del 31 de diciembre de 2026 · Precio CHF 98.00."
+      "de": "Ein italienischer Winterabend mit hausgemachter Pasta und feinen italienischen Weinen. Ab 18.30 Uhr: Pasta-Buffet zur Selbstbedienung, ein Glas Prosecco zum Apéro, Weinbuffet von Kaufmann Wine & Drinks, Mineral und Kaffee. Spirituosen sind nicht im Preis enthalten.",
+      "it": "Una serata invernale italiana con pasta fatta in casa e ottimi vini italiani. Dalle 18:30: buffet di pasta a self-service, un calice di Prosecco per l’aperitivo, buffet di vini di Kaufmann Wine & Drinks, acqua minerale e caffè. Superalcolici esclusi.",
+      "fr": "Une soirée d’hiver à l’italienne avec des pâtes maison et de fins vins italiens. Dès 18 h 30 : buffet de pâtes en libre-service, un verre de prosecco à l’apéritif, buffet de vins présenté par Kaufmann Wine & Drinks, eau minérale et café. Spiritueux non compris.",
+      "en": "An Italian winter evening with homemade pasta and fine Italian wines. From 18:30: self-service pasta buffet, a glass of prosecco for aperitif, wine buffet presented by Kaufmann Wine & Drinks, mineral water and coffee. Spirits are not included.",
+      "es": "Una velada italiana de invierno con pasta casera y vinos italianos. Desde las 18:30: bufé libre de pasta, una copa de prosecco de aperitivo, bufé de vinos de Kaufmann Wine & Drinks, agua mineral y café. Los licores no están incluidos."
     },
-    "date": "2026-12-31",
-    "price": "98.00 CHF",
-    "image": "",
+    "date": "2027-01-22",
+    "price": "59.00 CHF",
+    "image": "assets/pasta-e-vino.webp",
     "button": "reserve",
     "menu": [
       {
-        "id": "silvester-aperitivo",
+        "id": "pasta-vino-1",
         "category": "special",
-        "name": "Aperitivo",
+        "name": "Bruschette",
         "price": "",
         "description": {
-          "de": "Apéro",
-          "it": "Aperitivo",
-          "fr": "Apéritif",
-          "en": "Aperitif",
-          "es": "Aperitivo"
+          "de": "Bruschette vom Buffet",
+          "it": "Bruschette dal buffet",
+          "fr": "Bruschette au buffet",
+          "en": "Bruschette from the buffet",
+          "es": "Bruschette del bufé"
         }
       },
       {
-        "id": "silvester-capesante",
+        "id": "pasta-vino-2",
         "category": "special",
-        "name": "Capesante allo zafferano",
+        "name": "Insalata",
         "price": "",
         "description": {
-          "de": "Jakobsmuscheln mit Safran",
-          "it": "Capesante allo zafferano",
-          "fr": "Noix de Saint-Jacques au safran",
-          "en": "Scallops with saffron",
-          "es": "Vieiras con azafrán"
+          "de": "Salat vom Buffet",
+          "it": "Insalata dal buffet",
+          "fr": "Salade au buffet",
+          "en": "Salad from the buffet",
+          "es": "Ensalada del bufé"
         }
       },
       {
-        "id": "silvester-paccheri",
+        "id": "pasta-vino-3",
         "category": "special",
-        "name": "Paccheri alla crema di gamberi",
+        "name": "Pasta",
         "price": "",
         "description": {
-          "de": "Paccheri mit Crevettencreme",
-          "it": "Paccheri alla crema di gamberi",
-          "fr": "Paccheri à la crème de crevettes",
-          "en": "Paccheri with prawn cream",
-          "es": "Paccheri con crema de gambas"
+          "de": "Verschiedene Pasta-Variationen",
+          "it": "Varie specialità di pasta",
+          "fr": "Différentes variétés de pâtes",
+          "en": "A variety of pasta",
+          "es": "Varias clases de pasta"
         }
       },
       {
-        "id": "silvester-sorbetto",
+        "id": "pasta-vino-4",
         "category": "special",
-        "name": "Sorbetto di pere con Williams",
+        "name": "Salse",
         "price": "",
         "description": {
-          "de": "Birnensorbet mit Williams",
-          "it": "Sorbetto di pere con Williams",
-          "fr": "Sorbet à la poire au Williams",
-          "en": "Pear sorbet with Williams pear brandy",
-          "es": "Sorbete de pera con Williams"
+          "de": "Verschiedene Salsa-Variationen",
+          "it": "Varie salse",
+          "fr": "Différentes sauces",
+          "en": "A variety of sauces",
+          "es": "Varias salsas"
         }
       },
       {
-        "id": "silvester-vitello",
+        "id": "pasta-vino-5",
         "category": "special",
-        "name": "Bistecca di vitello con burro alle erbe",
+        "name": "Lasagne al forno",
         "price": "",
         "description": {
-          "de": "Kalbssteak mit Kräuterbutter, Rosmarinkartoffeln und Gemüse",
-          "it": "Bistecca di vitello con burro alle erbe, patate al rosmarino e verdure",
-          "fr": "Steak de veau au beurre aux herbes, pommes de terre au romarin et légumes",
-          "en": "Veal steak with herb butter, rosemary potatoes and vegetables",
-          "es": "Bistec de ternera con mantequilla de hierbas, patatas al romero y verduras"
+          "de": "Lasagne aus dem Ofen",
+          "it": "Lasagne al forno",
+          "fr": "Lasagnes au four",
+          "en": "Oven-baked lasagne",
+          "es": "Lasaña al horno"
         }
       },
       {
-        "id": "silvester-dolce",
+        "id": "pasta-vino-6",
         "category": "special",
-        "name": "Dolce di Capodanno",
+        "name": "Piccolo dessert",
         "price": "",
         "description": {
-          "de": "Silvesterdessert",
-          "it": "Dolce di Capodanno",
-          "fr": "Dessert de la Saint-Sylvestre",
-          "en": "New Year’s Eve dessert",
-          "es": "Postre de Nochevieja"
+          "de": "Kleines Dessert",
+          "it": "Piccolo dessert",
+          "fr": "Petit dessert",
+          "en": "Small dessert",
+          "es": "Pequeño postre"
         }
       }
     ]
