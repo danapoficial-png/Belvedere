@@ -154,7 +154,10 @@
     if(category.event){const links=document.createElement('div');links.className='event-menu-actions';links.innerHTML='<a class="button" href="#reserve" data-event-reserve data-i18n="eventReserve"></a><a class="text-link" href="assets/halloween-menu-poster.jpg" target="_blank" rel="noopener" data-i18n="eventMenuPoster"></a>';const poster=links.querySelector('[target]');if(window.BELVEDERE_INLINE_ASSETS?.['assets/halloween-menu-poster.jpg'])poster.href=window.BELVEDERE_INLINE_ASSETS['assets/halloween-menu-poster.jpg'];panel.append(links);}
     if(category.special){
       if(site.special.image){
-        const a=document.createElement('a');a.className='text-link festive-pdf';const path=site.special.image;a.href=window.BELVEDERE_INLINE_ASSETS?.[path]||path;a.target='_blank';a.rel='noopener';a.dataset.i18n='viewEventPoster';panel.append(a);
+        const a=document.createElement('a');a.className='text-link festive-pdf';
+        if(model.local(site.special.title,'de')==='Pasta e Vino'){a.href='#festive-special';a.dataset.i18n='viewEventDetails';}
+        else{const path=site.special.image;a.href=window.BELVEDERE_INLINE_ASSETS?.[path]||path;a.target='_blank';a.rel='noopener';a.dataset.i18n='viewEventPoster';}
+        panel.append(a);
       }
       window.BelvedereFestive?.appendSponsor(panel,language);
       if(category.special)panel.classList.add('festive-menu');

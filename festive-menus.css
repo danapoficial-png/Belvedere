@@ -31,3 +31,12 @@
 .festive-menu .event-sponsor{justify-content:flex-start}
 @media(max-width:700px){.event-pasta-card{grid-template-columns:1fr}.event-poster{max-width:380px;margin:auto}.event-buffet-list{grid-template-columns:1fr 1fr}}
 @media(max-width:360px){.event-buffet-list{grid-template-columns:1fr}}
+
+/* Cartel digital: título dorado vectorial y una ilustración original. */
+.festive-heading h2:has(.event-wordmark){line-height:1;margin:12px auto 6px;width:min(100%,460px);padding:5px 18px;background:radial-gradient(ellipse at 50% 0,#652537,#38131f 75%);border:1px solid #b9985c;border-radius:6px;box-shadow:0 5px 18px #24101c25}
+.event-wordmark{display:block;width:min(100%,470px);height:auto;margin:auto}
+.event-artwork{margin:0;position:relative;overflow:hidden;border:1px solid #c9a565;border-radius:5px;box-shadow:0 12px 30px #16081055;background:#561b20;isolation:isolate}
+.event-artwork img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+.event-artwork:after{content:'';position:absolute;inset:8px;border:1px solid #e6c78890;border-radius:2px;pointer-events:none}
+.event-pasta-card:has(.event-artwork){align-items:center}
+@media(max-width:700px){.event-artwork{width:min(100%,380px);margin:auto}.event-wordmark{width:min(100%,360px)}}

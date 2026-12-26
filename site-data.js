@@ -2488,7 +2488,7 @@ window.BELVEDERE_SITE = {
     },
     "date": "2027-01-22",
     "price": "59.00 CHF",
-    "image": "assets/pasta-e-vino.webp",
+    "image": "assets/pasta-e-vino-art.webp",
     "button": "reserve",
     "menu": [
       {

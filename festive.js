@@ -41,22 +41,27 @@
     section.replaceChildren();quick.replaceChildren();quick.setAttribute('aria-label',l[6]);if(!show)return;
     const head=document.createElement('header');head.className='festive-heading';
     const kicker=document.createElement('p');kicker.className='eyebrow';kicker.textContent=l[0];
-    const heading=document.createElement('h2');heading.id='festiveTitle';heading.textContent=M.local(site.special.title,lang);
+    const heading=document.createElement('h2');heading.id='festiveTitle';if(campaign()){
+      const mark=document.createElement('img');mark.className='event-wordmark';mark.src=window.BELVEDERE_INLINE_ASSETS?.['assets/pasta-e-vino-wordmark.svg']||'assets/pasta-e-vino-wordmark.svg';mark.alt=M.local(site.special.title,lang);mark.width=720;mark.height=200;heading.append(mark);
+    }else heading.textContent=M.local(site.special.title,lang);
     const date=document.createElement('p');date.textContent=[dateText(),campaign()?l[2]:''].filter(Boolean).join(' · ');
     head.append(kicker,heading,date);section.append(head);
     const card=document.createElement('article');card.id='festive-special';card.className='festive-card silvester event-pasta-card';section.append(card);
-    if(site.special.image){
+    if(campaign()){
+      const art=document.createElement('figure');art.className='event-artwork';
+      const img=document.createElement('img');img.src=window.BELVEDERE_INLINE_ASSETS?.['assets/pasta-e-vino-art.webp']||'assets/pasta-e-vino-art.webp';img.alt='';img.width=780;img.height=1170;img.decoding='async';art.append(img);card.append(art);
+    }else if(site.special.image){
       const poster=document.createElement('a');poster.className='event-poster';poster.href=window.BELVEDERE_INLINE_ASSETS?.[site.special.image]||site.special.image;poster.target='_blank';poster.rel='noopener';poster.setAttribute('aria-label',l[4]);
       const img=document.createElement('img');img.src=poster.href;img.alt=M.local(site.special.title,lang);img.loading='lazy';img.width=701;img.height=1023;poster.append(img);card.append(poster);
     }
     const body=document.createElement('div');body.className='event-pasta-body';card.append(body);
-    const title=document.createElement('h3');title.textContent=M.local(site.special.title,lang);body.append(title);
+    const title=document.createElement('h3');title.textContent=campaign()?l[6]:M.local(site.special.title,lang);body.append(title);
     const desc=document.createElement('p');desc.textContent=M.local(site.special.description,lang);body.append(desc);
     const list=document.createElement('ul');list.className='event-buffet-list';
     site.special.menu.forEach(d=>{const li=document.createElement('li'),name=document.createElement('strong'),detail=document.createElement('span');name.textContent=d.name;detail.textContent=M.local(d.description,lang);li.append(name,detail);list.append(li);});body.append(list);
     const price=document.createElement('p');price.className='festive-price';const cap=document.createElement('small');cap.textContent=l[5];price.append(cap,document.createTextNode(site.special.price));body.append(price);
     const button=document.createElement('a');button.className='button';button.href='#reserve';button.textContent=l[3]+' ↗';button.addEventListener('click',reserve);body.append(button);
-    if(site.special.image){const link=document.createElement('a');link.className='festive-download';link.href=window.BELVEDERE_INLINE_ASSETS?.[site.special.image]||site.special.image;link.target='_blank';link.rel='noopener';link.textContent=l[4]+' ↗';body.append(link);}
+    if(site.special.image&&!campaign()){const link=document.createElement('a');link.className='festive-download';link.href=window.BELVEDERE_INLINE_ASSETS?.[site.special.image]||site.special.image;link.target='_blank';link.rel='noopener';link.textContent=l[4]+' ↗';body.append(link);}
     appendSponsor(body,lang);
     const shortcut=document.createElement('a');shortcut.href='#'+card.id;shortcut.textContent='✦ '+M.local(site.special.title,lang)+' · '+dateText();quick.append(shortcut);
   }
